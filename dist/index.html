@@ -349,6 +349,25 @@
             <p class="route-desc">四步闭环，把念头做成可验证版本</p>
           </a>
         </div>
+
+        <!-- 01.1 专业资质与认证展台入口：低调收敛的特种纸折痕长条卡片 -->
+        <div class="credentials-badge-entry" id="open-credentials-modal" role="button" tabindex="0" aria-label="展开查看专业资质与实战认证凭证">
+          <div class="badge-entry-left">
+            <span class="badge-emblem">✦</span>
+            <div class="badge-text-group">
+              <div class="badge-main-line">
+                <span class="badge-title">专业资质与官方实战认证</span>
+                <span class="badge-en">OFFICIAL CREDENTIALS</span>
+                <span class="badge-counter-pill">10 项已通关 · 官方验证</span>
+              </div>
+              <p class="badge-desc">已取得 8 项阿里云 Clouder 开发者认证（4 门满分）及 2 项华为云 AI 微认证，涵盖 Agent、RAG、视觉与云底座</p>
+            </div>
+          </div>
+          <div class="badge-entry-right">
+            <span class="badge-action-label">探索数字凭证柜</span>
+            <span class="badge-arrow">→</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1113,6 +1132,75 @@
         <div class="modal-info">
           <p>微信号：<strong>18300425760</strong></p>
           <button class="btn btn-sm btn-primary" type="button" data-wechat-copy>点击复制微信号</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 官方认证证书展台模态框 (Official Credentials Gallery Modal) -->
+  <div id="credentials-modal" class="modal-backdrop credentials-backdrop" aria-hidden="true">
+    <div class="modal-dialog credentials-dialog">
+      <div class="credentials-dialog-inner">
+        <!-- 顶部标题与控制栏 -->
+        <div class="credentials-modal-header">
+          <div class="credentials-header-brand">
+            <span class="credentials-emblem">✦</span>
+            <div>
+              <div class="credentials-title-row">
+                <h3 class="credentials-modal-title">官方技术认证与专业凭证</h3>
+                <span class="credentials-count-tag">10 项已通关 · 官方验证</span>
+              </div>
+              <span class="credentials-modal-subtitle">OFFICIAL CLOUD & AI PRACTITIONER CREDENTIALS · VERIFIED VAULT</span>
+            </div>
+          </div>
+          <button class="modal-close-btn" id="credentials-close-btn" type="button" aria-label="关闭凭证展台">✕</button>
+        </div>
+
+        <!-- 筛选分类标签栏 Filter Tabs -->
+        <div class="credentials-filter-bar" role="tablist" aria-label="凭证分类筛选">
+          <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">全部凭证 (10)</button>
+          <button class="filter-tab" data-filter="agent" role="tab" aria-selected="false">智能体与 RAG (4)</button>
+          <button class="filter-tab" data-filter="vision" role="tab" aria-selected="false">多模态与视觉 (3)</button>
+          <button class="filter-tab" data-filter="cloud" role="tab" aria-selected="false">云底座与架构 (3)</button>
+        </div>
+
+        <!-- 证书网格展示区 Grid -->
+        <div class="credentials-grid" id="credentials-grid">
+          <!-- 由 JS 渲染 10 张卡片 -->
+        </div>
+
+        <!-- 底部说明与注记 -->
+        <div class="credentials-footer-note">
+          <div class="note-left">
+            <span class="verified-icon">🛡️</span>
+            <span>全部凭证均经官方实名账号通关验证，点击卡片可调出原图级大图与证书编号查验。</span>
+          </div>
+          <span class="note-brand">FINN'S DIGITAL ISLAND · CREDENTIAL VAULT</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 证书超清大图预览灯箱 (Certificate Lightbox Modal) -->
+  <div id="cert-lightbox-modal" class="modal-backdrop cert-lightbox-backdrop" aria-hidden="true">
+    <div class="modal-dialog cert-lightbox-dialog">
+      <button class="modal-close-btn" id="cert-lightbox-close-btn" type="button" aria-label="关闭大图预览">✕</button>
+      <div class="cert-lightbox-content">
+        <div class="cert-lightbox-img-wrapper">
+          <img src="" alt="证书高清大图" id="cert-lightbox-img" class="cert-lightbox-img">
+        </div>
+        <div class="cert-lightbox-meta">
+          <div class="cert-meta-info">
+            <span class="cert-meta-org" id="cert-lightbox-org">阿里云官方认证</span>
+            <h4 class="cert-meta-title" id="cert-lightbox-title">大模型Clouder认证：基于百炼平台构建智能体应用</h4>
+            <div class="cert-meta-tags" id="cert-lightbox-tags"></div>
+          </div>
+          <div class="cert-meta-actions">
+            <span class="cert-meta-score" id="cert-lightbox-score">100 分 · 满分通过</span>
+            <a href="" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline cert-full-btn" id="cert-lightbox-full-link">
+              <span>查看 3001×2001 超清原图 ↗</span>
+            </a>
+          </div>
         </div>
       </div>
     </div>

@@ -1205,10 +1205,345 @@
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      if (certLightboxModal && certLightboxModal.classList.contains('open')) {
+        closeCertLightbox();
+        return;
+      }
+      if (credentialsModal && credentialsModal.classList.contains('open')) {
+        closeCredentialsModal();
+        return;
+      }
       if (qrModal && qrModal.classList.contains('open')) closeQrModal();
       if (ticketModal && ticketModal.classList.contains('open')) closeTicketModal();
     }
   });
+
+  // --- 15. 官方认证证书展台与超清灯箱系统 (Credentials Vault & Lightbox System) ---
+  const CERTIFICATES_DATA = [
+    {
+      id: "aliyun-rag",
+      title: "大模型Clouder认证：RAG应用构建及优化",
+      enTitle: "RAG Architecture & Retrieval Optimization",
+      org: "阿里云官方认证",
+      cat: "agent",
+      catName: "智能体与 RAG",
+      score: "100 分 · 满分通过",
+      scoreClass: "score-perfect",
+      scoreBadge: "100分满分",
+      date: "2026.09",
+      thumb: "./assets/certificates/aliyun-rag_thumb.webp",
+      preview: "./assets/certificates/aliyun-rag_preview.webp",
+      full: "./assets/certificates/aliyun-rag_full.png",
+      tags: ["检索增强生成", "向量检索", "混合检索", "大模型优化"],
+      desc: "针对企业级知识库、多模态文档解析与 RAG 召回链路优化，通过高精度向量切分与重排序实现精准问答闭环。"
+    },
+    {
+      id: "aliyun-bailian-agent",
+      title: "大模型Clouder认证：基于百炼平台构建智能体应用",
+      enTitle: "Bailian Agent Application Development",
+      org: "阿里云官方认证",
+      cat: "agent",
+      catName: "智能体与 RAG",
+      score: "100 分 · 满分通过",
+      scoreClass: "score-perfect",
+      scoreBadge: "100分满分",
+      date: "2026.09",
+      thumb: "./assets/certificates/aliyun-bailian-agent_thumb.webp",
+      preview: "./assets/certificates/aliyun-bailian-agent_preview.webp",
+      full: "./assets/certificates/aliyun-bailian-agent_full.png",
+      tags: ["百炼平台", "AI Agent", "工作流编排", "Tool Call"],
+      desc: "掌握百炼大模型应用开发全生命周期，精通多 Agent 路由、API 工具链插件编排与复杂业务闭环。"
+    },
+    {
+      id: "aliyun-content",
+      title: "大模型Clouder认证：利用大模型提升内容生产能力",
+      enTitle: "LLM-Driven Content Generation & Knowledge Management",
+      org: "阿里云官方认证",
+      cat: "agent",
+      catName: "智能体与 RAG",
+      score: "100 分 · 满分通过",
+      scoreClass: "score-perfect",
+      scoreBadge: "100分满分",
+      date: "2026.09",
+      thumb: "./assets/certificates/aliyun-content_thumb.webp",
+      preview: "./assets/certificates/aliyun-content_preview.webp",
+      full: "./assets/certificates/aliyun-content_full.png",
+      tags: ["内容生产", "知识管理", "结构化Prompt", "自动化流"],
+      desc: "运用大模型上下文工程与结构化模板体系，将碎片化灵感高效转化为高价值文章、脚本与运营资产。"
+    },
+    {
+      id: "huawei-deepseek-dify",
+      title: "华为云微认证：基于DeepSeek和Dify实现智能拍照解题",
+      enTitle: "Intelligent OCR & Reasoning with DeepSeek & Dify",
+      org: "华为云官方微认证",
+      cat: "agent",
+      catName: "智能体与 RAG",
+      score: "90 分 · 优异通过",
+      scoreClass: "",
+      scoreBadge: "90分优异",
+      date: "2026.09",
+      thumb: "./assets/certificates/huawei-deepseek-dify_thumb.webp",
+      preview: "./assets/certificates/huawei-deepseek-dify_preview.webp",
+      full: "./assets/certificates/huawei-deepseek-dify_full.png",
+      tags: ["DeepSeek", "Dify", "拍照解题", "多模态 Agent"],
+      desc: "将华为云视觉 OCR、DeepSeek 高推理大模型与 Dify 编排引擎有机结合，打造端到端多模态解题智能体应用。"
+    },
+    {
+      id: "aliyun-pai-artlab",
+      title: "大模型Clouder认证：基于PAI ArtLab的AIGC设计基础",
+      enTitle: "PAI ArtLab AIGC Generative Design",
+      org: "阿里云官方认证",
+      cat: "vision",
+      catName: "多模态与视觉",
+      score: "100 分 · 满分通过",
+      scoreClass: "score-perfect",
+      scoreBadge: "100分满分",
+      date: "2026.09",
+      thumb: "./assets/certificates/aliyun-pai-artlab_thumb.webp",
+      preview: "./assets/certificates/aliyun-pai-artlab_preview.webp",
+      full: "./assets/certificates/aliyun-pai-artlab_full.png",
+      tags: ["PAI-ArtLab", "文生图", "LoRA微调", "视觉资产"],
+      desc: "熟练运用阿里 PAI-ArtLab 设计平台，精通文生图参数调优、ControlNet 精准控形及商业设计二创。"
+    },
+    {
+      id: "aliyun-vision-adv",
+      title: "人工智能Clouder认证：VISION人工智能设计（进阶）",
+      enTitle: "Vision AI Advanced Generative Design",
+      org: "阿里云官方认证",
+      cat: "vision",
+      catName: "多模态与视觉",
+      score: "95 分 · 优异通过",
+      scoreClass: "",
+      scoreBadge: "95分优异",
+      date: "2026.09",
+      thumb: "./assets/certificates/aliyun-vision-adv_thumb.webp",
+      preview: "./assets/certificates/aliyun-vision-adv_preview.webp",
+      full: "./assets/certificates/aliyun-vision-adv_full.png",
+      tags: ["高阶扩散模型", "多模态视觉", "商业质感", "风格迁移"],
+      desc: "深入掌握高阶扩散模型提示词范式、分层采样控制与光影质感调教，输出工业级高质量视觉作品。"
+    },
+    {
+      id: "aliyun-vision-intro",
+      title: "人工智能Clouder认证：VISION人工智能设计（入门）",
+      enTitle: "Vision AI Design & Creative Practice",
+      org: "阿里云官方认证",
+      cat: "vision",
+      catName: "多模态与视觉",
+      score: "95 分 · 优异通过",
+      scoreClass: "",
+      scoreBadge: "95分优异",
+      date: "2026.09",
+      thumb: "./assets/certificates/aliyun-vision-intro_thumb.webp",
+      preview: "./assets/certificates/aliyun-vision-intro_preview.webp",
+      full: "./assets/certificates/aliyun-vision-intro_full.png",
+      tags: ["AI视觉入门", "画面构图", "色彩基调", "创意发散"],
+      desc: "夯实 AI 视觉生成基础理论，理解采样步数、CFG Scale 与随机种子的交互机制与创意实现。"
+    },
+    {
+      id: "aliyun-spring-ai",
+      title: "大模型Clouder认证：Spring AI 应用开发（入门）",
+      enTitle: "Spring AI Enterprise Integration",
+      org: "阿里云官方认证",
+      cat: "cloud",
+      catName: "云底座与架构",
+      score: "80 分 · 官方认证",
+      scoreClass: "",
+      scoreBadge: "官方认证",
+      date: "2026.09",
+      thumb: "./assets/certificates/aliyun-spring-ai_thumb.webp",
+      preview: "./assets/certificates/aliyun-spring-ai_preview.webp",
+      full: "./assets/certificates/aliyun-spring-ai_full.png",
+      tags: ["Spring AI", "工程化落地", "模型抽象层", "API 集成"],
+      desc: "掌握 Java / Spring 生态与主流大模型服务的标准化接入方案，构建企业级工程化大模型落地底座。"
+    },
+    {
+      id: "aliyun-polardb",
+      title: "云原生数据库Clouder认证：阿里云PolarDB数据库管理软件（分布式版）V2.0",
+      enTitle: "PolarDB Distributed Cloud Database V2.0",
+      org: "阿里云官方认证",
+      cat: "cloud",
+      catName: "云底座与架构",
+      score: "80 分 · 官方认证",
+      scoreClass: "",
+      scoreBadge: "官方认证",
+      date: "2026.09",
+      thumb: "./assets/certificates/aliyun-polardb_thumb.webp",
+      preview: "./assets/certificates/aliyun-polardb_preview.webp",
+      full: "./assets/certificates/aliyun-polardb_full.png",
+      tags: ["PolarDB", "分布式数据库", "存储计算分离", "高可用架构"],
+      desc: "掌握云原生分布式数据库计算与存储解耦架构、读写分离、并行执行与高并发场景运维核心技能。"
+    },
+    {
+      id: "huawei-prompt",
+      title: "华为云微认证：大模型的咒语-Prompt工程",
+      enTitle: "LLM Prompt Engineering Mastery",
+      org: "华为云官方微认证",
+      cat: "cloud",
+      catName: "云底座与架构",
+      score: "88 分 · 优异通过",
+      scoreClass: "",
+      scoreBadge: "88分优异",
+      date: "2026.09",
+      thumb: "./assets/certificates/huawei-prompt_thumb.webp",
+      preview: "./assets/certificates/huawei-prompt_preview.webp",
+      full: "./assets/certificates/huawei-prompt_full.png",
+      tags: ["Prompt工程", "思维链(CoT)", "Few-Shot", "防御注入"],
+      desc: "系统掌握结构化提示词设计范式、角色设定原则、思维链推理激发以及复杂业务条件约束引导技巧。"
+    }
+  ];
+
+  const credentialsModal = document.getElementById('credentials-modal');
+  const credentialsOpenBtn = document.getElementById('open-credentials-modal');
+  const credentialsCloseBtn = document.getElementById('credentials-close-btn');
+  const credentialsGrid = document.getElementById('credentials-grid');
+  const filterTabs = document.querySelectorAll('.filter-tab');
+
+  const certLightboxModal = document.getElementById('cert-lightbox-modal');
+  const certLightboxCloseBtn = document.getElementById('cert-lightbox-close-btn');
+  const certLightboxImg = document.getElementById('cert-lightbox-img');
+  const certLightboxOrg = document.getElementById('cert-lightbox-org');
+  const certLightboxTitle = document.getElementById('cert-lightbox-title');
+  const certLightboxTags = document.getElementById('cert-lightbox-tags');
+  const certLightboxScore = document.getElementById('cert-lightbox-score');
+  const certLightboxFullLink = document.getElementById('cert-lightbox-full-link');
+
+  let currentCertFilter = 'all';
+
+  function renderCertificates(filter = 'all') {
+    if (!credentialsGrid) return;
+    const filtered = filter === 'all' 
+      ? CERTIFICATES_DATA 
+      : CERTIFICATES_DATA.filter(item => item.cat === filter);
+
+    credentialsGrid.innerHTML = filtered.map(cert => `
+      <div class="cert-card" data-cert-id="${cert.id}" tabindex="0" role="button" aria-label="查看 ${cert.title} 证书">
+        <div class="cert-card-media">
+          <img src="${cert.thumb}" alt="${cert.title}" class="cert-card-img" loading="lazy">
+          <span class="cert-badge-org">${cert.org.replace('官方认证', '').replace('官方微认证', '')}</span>
+          <span class="cert-badge-score ${cert.scoreClass}">${cert.scoreBadge}</span>
+          <div class="cert-hover-overlay">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+            <span>点击查看超清证书</span>
+          </div>
+        </div>
+        <div class="cert-card-body">
+          <h4 class="cert-card-title">${cert.title}</h4>
+          <span class="cert-card-en">${cert.enTitle}</span>
+          <p class="cert-card-desc">${cert.desc}</p>
+          <div class="cert-card-tags">
+            ${cert.tags.map(t => `<span class="cert-tag-pill">${t}</span>`).join('')}
+          </div>
+          <div class="cert-card-footer">
+            <span class="cert-card-date">${cert.date}</span>
+            <span class="cert-card-action">查验凭证 →</span>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    // 绑定卡片点击打开灯箱
+    credentialsGrid.querySelectorAll('.cert-card').forEach(card => {
+      const openCard = () => {
+        const certId = card.getAttribute('data-cert-id');
+        const cert = CERTIFICATES_DATA.find(c => c.id === certId);
+        if (cert) openCertLightbox(cert);
+      };
+      card.addEventListener('click', openCard);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openCard();
+        }
+      });
+    });
+  }
+
+  function openCredentialsModal() {
+    triggerHaptic(12);
+    if (credentialsModal) {
+      credentialsModal.classList.add('open');
+      credentialsModal.setAttribute('aria-hidden', 'false');
+      sfx.play('click');
+      renderCertificates(currentCertFilter);
+    }
+  }
+
+  function closeCredentialsModal() {
+    triggerHaptic(8);
+    if (credentialsModal) {
+      credentialsModal.classList.remove('open');
+      credentialsModal.setAttribute('aria-hidden', 'true');
+      sfx.play('click');
+    }
+  }
+
+  function openCertLightbox(cert) {
+    triggerHaptic(14);
+    if (certLightboxModal && certLightboxImg) {
+      certLightboxImg.src = cert.preview;
+      certLightboxImg.alt = cert.title;
+      if (certLightboxOrg) certLightboxOrg.textContent = cert.org;
+      if (certLightboxTitle) certLightboxTitle.textContent = cert.title;
+      if (certLightboxScore) certLightboxScore.textContent = cert.score;
+      if (certLightboxFullLink) certLightboxFullLink.href = cert.full;
+      if (certLightboxTags) {
+        certLightboxTags.innerHTML = cert.tags.map(t => `<span class="cert-tag-pill">${t}</span>`).join('');
+      }
+      certLightboxModal.classList.add('open');
+      certLightboxModal.setAttribute('aria-hidden', 'false');
+      sfx.play('click');
+    }
+  }
+
+  function closeCertLightbox() {
+    triggerHaptic(8);
+    if (certLightboxModal) {
+      certLightboxModal.classList.remove('open');
+      certLightboxModal.setAttribute('aria-hidden', 'true');
+      sfx.play('click');
+    }
+  }
+
+  if (credentialsOpenBtn) {
+    credentialsOpenBtn.addEventListener('click', openCredentialsModal);
+    credentialsOpenBtn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openCredentialsModal();
+      }
+    });
+  }
+  if (credentialsCloseBtn) credentialsCloseBtn.addEventListener('click', closeCredentialsModal);
+  if (credentialsModal) {
+    credentialsModal.addEventListener('click', (e) => {
+      if (e.target === credentialsModal) closeCredentialsModal();
+    });
+  }
+
+  filterTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      triggerHaptic(8);
+      filterTabs.forEach(t => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+      currentCertFilter = tab.getAttribute('data-filter') || 'all';
+      renderCertificates(currentCertFilter);
+      sfx.play('click');
+    });
+  });
+
+  if (certLightboxCloseBtn) certLightboxCloseBtn.addEventListener('click', closeCertLightbox);
+  if (certLightboxModal) {
+    certLightboxModal.addEventListener('click', (e) => {
+      if (e.target === certLightboxModal) closeCertLightbox();
+    });
+  }
+
+  // 预渲染一次
+  renderCertificates('all');
 
   // --- 14. 动态 Canvas 呼吸波纹与微光星尘背景 ---
   const canvas = document.getElementById('bg-canvas');
