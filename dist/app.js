@@ -348,16 +348,33 @@
     });
   }
 
-  // --- 5. 顶部阅读进度条 ---
+  // 减弱动态偏好监听 (Accessibility & Battery Craft)
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let prefersReducedMotion = reducedMotionQuery.matches;
+  if (reducedMotionQuery.addEventListener) {
+    reducedMotionQuery.addEventListener('change', (e) => {
+      prefersReducedMotion = e.matches;
+    });
+  }
+
+  // --- 5. 顶部阅读进度条 (GPU 零回流 scaleX 合成) ---
   const progressBar = document.getElementById('reading-progress');
+  let progressTicking = false;
   function updateProgress() {
     if (!progressBar) return;
     const scrollTop = window.scrollY || document.documentElement.scrollTop;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-    progressBar.style.width = `${Math.min(100, Math.max(0, percent))}%`;
+    const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+    progressBar.style.transform = `scaleX(${ratio})`;
+    progressTicking = false;
   }
-  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('scroll', () => {
+    if (!progressTicking) {
+      progressTicking = true;
+      requestAnimationFrame(updateProgress);
+    }
+  }, { passive: true });
+  updateProgress();
 
   // --- 6. 3D 鼠标跟随视差名片 ---
   const heroCardWrapper = document.querySelector('.hero-card-wrapper');
@@ -365,6 +382,7 @@
 
   if (heroCardWrapper && identityCard) {
     heroCardWrapper.addEventListener('mousemove', (e) => {
+      if (prefersReducedMotion) return;
       const rect = identityCard.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
@@ -1144,14 +1162,57 @@
     });
   }
 
-  // --- 13. 微信二维码全屏 Lightbox 弹窗 ---
+  // --- 13. 统一模态框锁滚与焦点管理 (Modal Scroll Lock & Focus Restore) ---
+  const activeModals = new Set();
+  const focusReturnMap = new WeakMap();
+
+  function syncBodyScrollLock() {
+    if (activeModals.size > 0) {
+      if (!document.body.dataset.scrollLocked) {
+        const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+        document.body.dataset.scrollLocked = 'true';
+        document.body.style.overflow = 'hidden';
+        if (scrollbarWidth > 0) {
+          document.body.style.paddingRight = `${scrollbarWidth}px`;
+        }
+      }
+    } else if (document.body.dataset.scrollLocked) {
+      delete document.body.dataset.scrollLocked;
+      document.body.style.overflow = '';
+      document.body.style.paddingRight = '';
+    }
+  }
+
+  function registerModalOpen(modalEl) {
+    if (!modalEl) return;
+    if (!activeModals.has(modalEl)) {
+      focusReturnMap.set(modalEl, document.activeElement);
+    }
+    activeModals.add(modalEl);
+    syncBodyScrollLock();
+  }
+
+  function registerModalClose(modalEl) {
+    if (!modalEl) return;
+    activeModals.delete(modalEl);
+    syncBodyScrollLock();
+    const prevEl = focusReturnMap.get(modalEl);
+    if (prevEl && typeof prevEl.focus === 'function' && document.contains(prevEl)) {
+      prevEl.focus({ preventScroll: true });
+    }
+    focusReturnMap.delete(modalEl);
+  }
+
+  // --- 13.0 微信二维码全屏 Lightbox 弹窗 ---
   const qrImgContainer = document.getElementById('qr-img-container');
   const qrModal = document.getElementById('qr-modal');
   const modalCloseBtn = document.getElementById('modal-close-btn');
 
   function openQrModal() {
     if (qrModal) {
+      registerModalOpen(qrModal);
       qrModal.classList.add('open');
+      qrModal.setAttribute('aria-hidden', 'false');
       sfx.play('click');
     }
   }
@@ -1159,17 +1220,28 @@
   function closeQrModal() {
     if (qrModal) {
       qrModal.classList.remove('open');
+      qrModal.setAttribute('aria-hidden', 'true');
+      registerModalClose(qrModal);
       sfx.play('click');
     }
   }
 
-  if (qrImgContainer) qrImgContainer.addEventListener('click', openQrModal);
+  if (qrImgContainer) {
+    qrImgContainer.addEventListener('click', openQrModal);
+    qrImgContainer.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openQrModal();
+      }
+    });
+  }
   if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeQrModal);
   if (qrModal) {
     qrModal.addEventListener('click', (e) => {
       if (e.target === qrModal) closeQrModal();
     });
   }
+
   // --- 13.1 登岛航线票根弹窗 (Boarding Pass Ticket Modal) ---
   const ticketModal = document.getElementById('ticket-modal');
   const ticketCloseBtn = document.getElementById('ticket-close-btn');
@@ -1179,6 +1251,7 @@
   function openTicketModal() {
     triggerHaptic(12);
     if (ticketModal) {
+      registerModalOpen(ticketModal);
       ticketModal.classList.add('open');
       ticketModal.setAttribute('aria-hidden', 'false');
       sfx.play('click');
@@ -1190,6 +1263,7 @@
     if (ticketModal) {
       ticketModal.classList.remove('open');
       ticketModal.setAttribute('aria-hidden', 'true');
+      registerModalClose(ticketModal);
       sfx.play('click');
     }
   }
@@ -1204,6 +1278,18 @@
   }
 
   document.addEventListener('keydown', (e) => {
+    if (certLightboxModal && certLightboxModal.classList.contains('open')) {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        stepCertLightbox(1);
+        return;
+      }
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stepCertLightbox(-1);
+        return;
+      }
+    }
     if (e.key === 'Escape') {
       if (certLightboxModal && certLightboxModal.classList.contains('open')) {
         closeCertLightbox();
@@ -1396,27 +1482,36 @@
   const credentialsOpenBtn = document.getElementById('open-credentials-modal');
   const credentialsCloseBtn = document.getElementById('credentials-close-btn');
   const credentialsGrid = document.getElementById('credentials-grid');
+  const credentialsScrollArea = document.getElementById('credentials-scroll-area');
   const filterTabs = document.querySelectorAll('.filter-tab');
 
   const certLightboxModal = document.getElementById('cert-lightbox-modal');
   const certLightboxCloseBtn = document.getElementById('cert-lightbox-close-btn');
+  const certLightboxStage = document.getElementById('cert-lightbox-stage');
   const certLightboxImg = document.getElementById('cert-lightbox-img');
   const certLightboxOrg = document.getElementById('cert-lightbox-org');
+  const certLightboxCounter = document.getElementById('cert-lightbox-counter');
   const certLightboxTitle = document.getElementById('cert-lightbox-title');
   const certLightboxTags = document.getElementById('cert-lightbox-tags');
   const certLightboxScore = document.getElementById('cert-lightbox-score');
   const certLightboxFullLink = document.getElementById('cert-lightbox-full-link');
+  const certPrevBtn = document.getElementById('cert-lightbox-prev');
+  const certNextBtn = document.getElementById('cert-lightbox-next');
+  const certMobilePrevBtn = document.getElementById('cert-mobile-prev');
+  const certMobileNextBtn = document.getElementById('cert-mobile-next');
 
   let currentCertFilter = 'all';
+  let currentFilteredCerts = CERTIFICATES_DATA;
+  let currentCertIndex = 0;
 
   function renderCertificates(filter = 'all') {
     if (!credentialsGrid) return;
-    const filtered = filter === 'all' 
-      ? CERTIFICATES_DATA 
+    currentFilteredCerts = filter === 'all'
+      ? CERTIFICATES_DATA
       : CERTIFICATES_DATA.filter(item => item.cat === filter);
 
-    credentialsGrid.innerHTML = filtered.map(cert => `
-      <div class="cert-card" data-cert-id="${cert.id}" tabindex="0" role="button" aria-label="查看 ${cert.title} 证书">
+    credentialsGrid.innerHTML = currentFilteredCerts.map((cert, idx) => `
+      <div class="cert-card" data-cert-id="${cert.id}" data-cert-index="${idx}" tabindex="0" role="button" aria-label="查看 ${cert.title} 证书">
         <div class="cert-card-media">
           <img src="${cert.thumb}" alt="${cert.title}" class="cert-card-img" loading="lazy">
           <span class="cert-badge-org">${cert.org.replace('官方认证', '').replace('官方微认证', '')}</span>
@@ -1441,12 +1536,15 @@
       </div>
     `).join('');
 
+    if (credentialsScrollArea) {
+      credentialsScrollArea.scrollTop = 0;
+    }
+
     // 绑定卡片点击打开灯箱
     credentialsGrid.querySelectorAll('.cert-card').forEach(card => {
       const openCard = () => {
-        const certId = card.getAttribute('data-cert-id');
-        const cert = CERTIFICATES_DATA.find(c => c.id === certId);
-        if (cert) openCertLightbox(cert);
+        const idx = Number(card.getAttribute('data-cert-index')) || 0;
+        openCertLightboxByIndex(idx);
       };
       card.addEventListener('click', openCard);
       card.addEventListener('keydown', (e) => {
@@ -1461,6 +1559,7 @@
   function openCredentialsModal() {
     triggerHaptic(12);
     if (credentialsModal) {
+      registerModalOpen(credentialsModal);
       credentialsModal.classList.add('open');
       credentialsModal.setAttribute('aria-hidden', 'false');
       sfx.play('click');
@@ -1473,26 +1572,61 @@
     if (credentialsModal) {
       credentialsModal.classList.remove('open');
       credentialsModal.setAttribute('aria-hidden', 'true');
+      registerModalClose(credentialsModal);
       sfx.play('click');
     }
   }
 
-  function openCertLightbox(cert) {
-    triggerHaptic(14);
-    if (certLightboxModal && certLightboxImg) {
+  function populateCertLightbox(cert, index, total, animateSwitch = false) {
+    if (!cert || !certLightboxImg) return;
+    const applyContent = () => {
       certLightboxImg.src = cert.preview;
       certLightboxImg.alt = cert.title;
       if (certLightboxOrg) certLightboxOrg.textContent = cert.org;
+      if (certLightboxCounter) {
+        const curStr = String(index + 1).padStart(2, '0');
+        const totStr = String(total).padStart(2, '0');
+        certLightboxCounter.textContent = `${curStr} / ${totStr}`;
+      }
       if (certLightboxTitle) certLightboxTitle.textContent = cert.title;
       if (certLightboxScore) certLightboxScore.textContent = cert.score;
       if (certLightboxFullLink) certLightboxFullLink.href = cert.full;
       if (certLightboxTags) {
         certLightboxTags.innerHTML = cert.tags.map(t => `<span class="cert-tag-pill">${t}</span>`).join('');
       }
+    };
+
+    if (animateSwitch && !prefersReducedMotion) {
+      certLightboxImg.classList.add('is-switching');
+      setTimeout(() => {
+        applyContent();
+        certLightboxImg.classList.remove('is-switching');
+      }, 110);
+    } else {
+      applyContent();
+    }
+  }
+
+  function openCertLightboxByIndex(index) {
+    if (!currentFilteredCerts.length) return;
+    currentCertIndex = ((index % currentFilteredCerts.length) + currentFilteredCerts.length) % currentFilteredCerts.length;
+    const cert = currentFilteredCerts[currentCertIndex];
+    triggerHaptic(14);
+    if (certLightboxModal && certLightboxImg) {
+      populateCertLightbox(cert, currentCertIndex, currentFilteredCerts.length, false);
+      registerModalOpen(certLightboxModal);
       certLightboxModal.classList.add('open');
       certLightboxModal.setAttribute('aria-hidden', 'false');
       sfx.play('click');
     }
+  }
+
+  function stepCertLightbox(delta) {
+    if (!currentFilteredCerts.length) return;
+    triggerHaptic(8);
+    currentCertIndex = ((currentCertIndex + delta) % currentFilteredCerts.length + currentFilteredCerts.length) % currentFilteredCerts.length;
+    populateCertLightbox(currentFilteredCerts[currentCertIndex], currentCertIndex, currentFilteredCerts.length, true);
+    sfx.play('click');
   }
 
   function closeCertLightbox() {
@@ -1500,6 +1634,7 @@
     if (certLightboxModal) {
       certLightboxModal.classList.remove('open');
       certLightboxModal.setAttribute('aria-hidden', 'true');
+      registerModalClose(certLightboxModal);
       sfx.play('click');
     }
   }
@@ -1536,6 +1671,30 @@
   });
 
   if (certLightboxCloseBtn) certLightboxCloseBtn.addEventListener('click', closeCertLightbox);
+  if (certPrevBtn) certPrevBtn.addEventListener('click', () => stepCertLightbox(-1));
+  if (certNextBtn) certNextBtn.addEventListener('click', () => stepCertLightbox(1));
+  if (certMobilePrevBtn) certMobilePrevBtn.addEventListener('click', () => stepCertLightbox(-1));
+  if (certMobileNextBtn) certMobileNextBtn.addEventListener('click', () => stepCertLightbox(1));
+
+  // 移动端灯箱左右滑动手势 (Swipe Gesture)
+  if (certLightboxStage) {
+    let touchStartX = 0;
+    let touchStartY = 0;
+    certLightboxStage.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    certLightboxStage.addEventListener('touchend', (e) => {
+      if (!e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        stepCertLightbox(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+  }
+
   if (certLightboxModal) {
     certLightboxModal.addEventListener('click', (e) => {
       if (e.target === certLightboxModal) closeCertLightbox();
@@ -1558,6 +1717,7 @@
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
       initParticles();
+      if (prefersReducedMotion) drawFrame();
     }
 
     function initParticles() {
@@ -1579,10 +1739,10 @@
     window.addEventListener('mousemove', (e) => {
       mouse.x = e.clientX;
       mouse.y = e.clientY;
-    });
+    }, { passive: true });
 
     let time = 0;
-    function render() {
+    function drawFrame() {
       ctx.clearRect(0, 0, width, height);
       const isDark = htmlRoot.getAttribute('data-theme') === 'dark';
       time += 0.008;
@@ -1608,21 +1768,23 @@
       // 绘制微光漂移星尘
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
+        if (!prefersReducedMotion) {
+          p.x += p.vx;
+          p.y += p.vy;
 
-        if (p.x < 0) p.x = width;
-        if (p.x > width) p.x = 0;
-        if (p.y < 0) p.y = height;
-        if (p.y > height) p.y = 0;
+          if (p.x < 0) p.x = width;
+          if (p.x > width) p.x = 0;
+          if (p.y < 0) p.y = height;
+          if (p.y > height) p.y = 0;
 
-        // 鼠标附近微斥力
-        const dx = mouse.x - p.x;
-        const dy = mouse.y - p.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 120) {
-          p.x -= (dx / dist) * 1.5;
-          p.y -= (dy / dist) * 1.5;
+          // 鼠标附近微斥力
+          const dx = mouse.x - p.x;
+          const dy = mouse.y - p.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 120 && dist > 0) {
+            p.x -= (dx / dist) * 1.5;
+            p.y -= (dy / dist) * 1.5;
+          }
         }
 
         ctx.beginPath();
@@ -1632,8 +1794,13 @@
           : `rgba(217, 83, 47, ${p.alpha * 0.45})`;
         ctx.fill();
       }
+    }
 
-      animFrame = requestAnimationFrame(render);
+    function render() {
+      drawFrame();
+      if (!prefersReducedMotion) {
+        animFrame = requestAnimationFrame(render);
+      }
     }
 
     resize();
@@ -1643,7 +1810,7 @@
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
         cancelAnimationFrame(animFrame);
-      } else {
+      } else if (!prefersReducedMotion) {
         render();
       }
     });

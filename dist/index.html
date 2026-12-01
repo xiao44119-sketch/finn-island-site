@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=20261201">
 </head>
 <body>
   <!-- Awwwards 级特种纸物理微纤维质感噪点滤镜 -->
@@ -353,19 +353,19 @@
         <!-- 01.1 专业资质与认证展台入口：低调收敛的特种纸折痕长条卡片 -->
         <div class="credentials-badge-entry" id="open-credentials-modal" role="button" tabindex="0" aria-label="展开查看专业资质与实战认证凭证">
           <div class="badge-entry-left">
-            <span class="badge-emblem">✦</span>
+            <span class="badge-emblem" aria-hidden="true">✦</span>
             <div class="badge-text-group">
               <div class="badge-main-line">
                 <span class="badge-title">专业资质与官方实战认证</span>
                 <span class="badge-en">OFFICIAL CREDENTIALS</span>
                 <span class="badge-counter-pill">10 项已通关 · 官方验证</span>
               </div>
-              <p class="badge-desc">已取得 8 项阿里云 Clouder 开发者认证（4 门满分）及 2 项华为云 AI 微认证，涵盖 Agent、RAG、视觉与云底座</p>
+              <p class="badge-desc">涵盖 Agent、RAG、多模态视觉与云底座 · 含 8 项阿里云 Clouder（4 门满分）及 2 项华为云微认证</p>
             </div>
           </div>
           <div class="badge-entry-right">
             <span class="badge-action-label">探索数字凭证柜</span>
-            <span class="badge-arrow">→</span>
+            <span class="badge-arrow" aria-hidden="true">→</span>
           </div>
         </div>
       </div>
@@ -989,7 +989,7 @@
                 <div class="user-avatar-badge">
                   <div class="avatar-initial">F</div>
                   <div class="avatar-meta">
-                    <strong class="user-nickname">方木 Finn</strong>
+                    <strong class="user-nickname">骁清 Finn</strong>
                     <span class="user-region">青岛 / 临沂</span>
                   </div>
                 </div>
@@ -999,7 +999,7 @@
               </div>
 
               <div class="qr-img-wrapper" id="qr-img-container" role="button" tabindex="0" title="点击查看大图">
-                <img src="./assets/wechat.jpg" width="940" height="1485" alt="方木 Finn 微信二维码，微信号 18300425760" class="qr-image" loading="lazy">
+                <img src="./assets/wechat.jpg" width="940" height="1485" alt="骁清 Finn 微信二维码，微信号 18300425760" class="qr-image" loading="lazy">
                 <div class="qr-overlay-hover">
                   <span>点击放大识别</span>
                 </div>
@@ -1059,7 +1059,7 @@
   </div>
 
   <!-- 登岛航线票根弹窗 (Boarding Pass Modal) -->
-  <div id="ticket-modal" class="modal-backdrop" aria-hidden="true">
+  <div id="ticket-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="登岛航线票根" aria-hidden="true">
     <div class="modal-dialog ticket-dialog">
       <button class="modal-close-btn" id="ticket-close-btn" type="button" aria-label="关闭票根">✕</button>
       <div class="ticket-modal-card">
@@ -1124,11 +1124,11 @@
   </div>
 
   <!-- 微信二维码全屏 Lightbox 弹窗 -->
-  <div id="qr-modal" class="modal-backdrop" aria-hidden="true">
+  <div id="qr-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="微信二维码大图" aria-hidden="true">
     <div class="modal-dialog">
       <button class="modal-close-btn" id="modal-close-btn" type="button" aria-label="关闭弹窗">✕</button>
       <div class="modal-content">
-        <img src="./assets/wechat.jpg" alt="微信二维码大图" class="modal-qr-img">
+        <img src="./assets/wechat.jpg" alt="骁清 Finn 微信二维码大图" class="modal-qr-img">
         <div class="modal-info">
           <p>微信号：<strong>18300425760</strong></p>
           <button class="btn btn-sm btn-primary" type="button" data-wechat-copy>点击复制微信号</button>
@@ -1138,42 +1138,46 @@
   </div>
 
   <!-- 官方认证证书展台模态框 (Official Credentials Gallery Modal) -->
-  <div id="credentials-modal" class="modal-backdrop credentials-backdrop" aria-hidden="true">
+  <div id="credentials-modal" class="modal-backdrop credentials-backdrop" role="dialog" aria-modal="true" aria-labelledby="credentials-modal-title" aria-hidden="true">
     <div class="modal-dialog credentials-dialog">
       <div class="credentials-dialog-inner">
-        <!-- 顶部标题与控制栏 -->
-        <div class="credentials-modal-header">
-          <div class="credentials-header-brand">
-            <span class="credentials-emblem">✦</span>
-            <div>
-              <div class="credentials-title-row">
-                <h3 class="credentials-modal-title">官方技术认证与专业凭证</h3>
-                <span class="credentials-count-tag">10 项已通关 · 官方验证</span>
+        <!-- 顶部固定标题与筛选控制区 -->
+        <div class="credentials-sticky-top">
+          <div class="credentials-modal-header">
+            <div class="credentials-header-brand">
+              <span class="credentials-emblem" aria-hidden="true">✦</span>
+              <div>
+                <div class="credentials-title-row">
+                  <h3 class="credentials-modal-title" id="credentials-modal-title">官方技术认证与专业凭证</h3>
+                  <span class="credentials-count-tag">10 项已通关 · 官方验证</span>
+                </div>
+                <span class="credentials-modal-subtitle">OFFICIAL CLOUD &amp; AI PRACTITIONER CREDENTIALS · VERIFIED VAULT</span>
               </div>
-              <span class="credentials-modal-subtitle">OFFICIAL CLOUD & AI PRACTITIONER CREDENTIALS · VERIFIED VAULT</span>
             </div>
+            <button class="modal-close-btn credentials-close-btn" id="credentials-close-btn" type="button" aria-label="关闭凭证展台">✕</button>
           </div>
-          <button class="modal-close-btn" id="credentials-close-btn" type="button" aria-label="关闭凭证展台">✕</button>
+
+          <!-- 筛选分类标签栏 Filter Tabs (移动端单行横向可滑) -->
+          <div class="credentials-filter-bar" role="tablist" aria-label="凭证分类筛选">
+            <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true" type="button">全部凭证 (10)</button>
+            <button class="filter-tab" data-filter="agent" role="tab" aria-selected="false" type="button">智能体与 RAG (4)</button>
+            <button class="filter-tab" data-filter="vision" role="tab" aria-selected="false" type="button">多模态与视觉 (3)</button>
+            <button class="filter-tab" data-filter="cloud" role="tab" aria-selected="false" type="button">云底座与架构 (3)</button>
+          </div>
         </div>
 
-        <!-- 筛选分类标签栏 Filter Tabs -->
-        <div class="credentials-filter-bar" role="tablist" aria-label="凭证分类筛选">
-          <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">全部凭证 (10)</button>
-          <button class="filter-tab" data-filter="agent" role="tab" aria-selected="false">智能体与 RAG (4)</button>
-          <button class="filter-tab" data-filter="vision" role="tab" aria-selected="false">多模态与视觉 (3)</button>
-          <button class="filter-tab" data-filter="cloud" role="tab" aria-selected="false">云底座与架构 (3)</button>
+        <!-- 独立滚动的证书网格区 -->
+        <div class="credentials-scroll-area" id="credentials-scroll-area">
+          <div class="credentials-grid" id="credentials-grid">
+            <!-- 由 JS 渲染 10 张卡片 -->
+          </div>
         </div>
 
-        <!-- 证书网格展示区 Grid -->
-        <div class="credentials-grid" id="credentials-grid">
-          <!-- 由 JS 渲染 10 张卡片 -->
-        </div>
-
-        <!-- 底部说明与注记 -->
+        <!-- 底部固定说明与注记 -->
         <div class="credentials-footer-note">
           <div class="note-left">
-            <span class="verified-icon">🛡️</span>
-            <span>全部凭证均经官方实名账号通关验证，点击卡片可调出原图级大图与证书编号查验。</span>
+            <span class="verified-icon" aria-hidden="true">✦</span>
+            <span>全部凭证均经官方实名账号通关验证，点击卡片可全屏查验原图与左右翻阅。</span>
           </div>
           <span class="note-brand">FINN'S DIGITAL ISLAND · CREDENTIAL VAULT</span>
         </div>
@@ -1182,23 +1186,38 @@
   </div>
 
   <!-- 证书超清大图预览灯箱 (Certificate Lightbox Modal) -->
-  <div id="cert-lightbox-modal" class="modal-backdrop cert-lightbox-backdrop" aria-hidden="true">
+  <div id="cert-lightbox-modal" class="modal-backdrop cert-lightbox-backdrop" role="dialog" aria-modal="true" aria-labelledby="cert-lightbox-title" aria-hidden="true">
     <div class="modal-dialog cert-lightbox-dialog">
       <button class="modal-close-btn" id="cert-lightbox-close-btn" type="button" aria-label="关闭大图预览">✕</button>
       <div class="cert-lightbox-content">
-        <div class="cert-lightbox-img-wrapper">
-          <img src="" alt="证书高清大图" id="cert-lightbox-img" class="cert-lightbox-img">
+        <div class="cert-lightbox-stage" id="cert-lightbox-stage">
+          <button class="cert-nav-btn cert-nav-prev" id="cert-lightbox-prev" type="button" aria-label="查看上一张证书">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <div class="cert-lightbox-img-wrapper">
+            <img src="" alt="证书高清大图" id="cert-lightbox-img" class="cert-lightbox-img">
+          </div>
+          <button class="cert-nav-btn cert-nav-next" id="cert-lightbox-next" type="button" aria-label="查看下一张证书">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
         </div>
         <div class="cert-lightbox-meta">
           <div class="cert-meta-info">
-            <span class="cert-meta-org" id="cert-lightbox-org">阿里云官方认证</span>
+            <div class="cert-meta-top-row">
+              <span class="cert-meta-org" id="cert-lightbox-org">阿里云官方认证</span>
+              <span class="cert-lightbox-counter" id="cert-lightbox-counter">01 / 10</span>
+            </div>
             <h4 class="cert-meta-title" id="cert-lightbox-title">大模型Clouder认证：基于百炼平台构建智能体应用</h4>
             <div class="cert-meta-tags" id="cert-lightbox-tags"></div>
           </div>
           <div class="cert-meta-actions">
             <span class="cert-meta-score" id="cert-lightbox-score">100 分 · 满分通过</span>
+            <div class="cert-mobile-nav-group">
+              <button class="cert-mobile-step-btn" id="cert-mobile-prev" type="button" aria-label="上一张">←</button>
+              <button class="cert-mobile-step-btn" id="cert-mobile-next" type="button" aria-label="下一张">→</button>
+            </div>
             <a href="" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline cert-full-btn" id="cert-lightbox-full-link">
-              <span>查看 3001×2001 超清原图 ↗</span>
+              <span>查看超清原图 ↗</span>
             </a>
           </div>
         </div>
@@ -1206,6 +1225,6 @@
     </div>
   </div>
 
-  <script src="./app.js" defer></script>
+  <script src="./app.js?v=20261201" defer></script>
 </body>
 </html>
