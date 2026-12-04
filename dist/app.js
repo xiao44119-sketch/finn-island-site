@@ -477,85 +477,88 @@
     1: {
       id: 1,
       ch: '01 / 05',
-      title: '剪报与口播室',
-      subtitle: '让真实声音与观点，进入自运转的工业级分发流',
-      badge: 'AI-Koubo Studio',
-      quote: '“别把时间耗在机械读稿上，把真知灼见留给世界。”',
+      title: '视频与矩阵工坊',
+      subtitle: '明星数字人矩阵、企业 GEO 自动化视频交付与纯代码 60fps 渲染引擎',
+      badge: 'Video Pipeline & Matrix',
+      quote: '“别把时间耗在重复剪辑上，让工程管线替你把好观点送达更多人。”',
+      links: [
+        { label: 'GitHub 开源工程 ↗', href: 'https://github.com/xiao44119-sketch', primary: true }
+      ],
       output: {
         typeBadge: '01 看产物 · ARTIFACT',
         badgeClass: 'badge-output',
-        headline: 'AI-Koubo 剪报与口播全流程工业流水线',
-        summary: '将长篇深度研报、高密度思想随笔与碎片化灵感，全自动解析重构成音画对齐、分镜切片、多渠道自适应的口播短视频与图文播客。',
+        headline: '企业级视频交付管线 & 纯代码 60fps 渲染工作流',
+        summary: '从杭漂阶段参与明星数字人视频与内容矩阵落地，到临沂科技公司负责 GEO 自动化视频交付、数字人与智能混剪管线开发，并开源 Pixel-Code-Video-Workflow 等工程组件。',
         stats: [
-          { label: '单条制作耗时', value: '从 6h 降至 25min' },
-          { label: '累计处理沉淀', value: '50+ 篇深度研报' },
-          { label: '对齐准确度', value: '99.2% 音画同步率' },
-          { label: '发布矩阵', value: '视频号 / 抖音 / 小红书' }
+          { label: '渲染管线', value: '纯代码 60fps 渲染引擎' },
+          { label: '企业交付', value: '明星数字人 / GEO 自动化' },
+          { label: '内容矩阵', value: 'X 数千粉 · 抖音数十万播' },
+          { label: '荣誉变现', value: 'TT AIGC 二等奖 · B 站商单' }
         ],
         details: [
           {
-            title: '环节 01：信息解构与智能降噪',
-            desc: '通过特定的 LLM 结构化提取管道，从数万字材料中抽离高价值逻辑骨架与冲突点，剔除无用冗余叙述。'
+            title: '明星数字人视频与内容矩阵落地（杭漂交付）',
+            desc: '任 AI 技术员期间深入真实商业交付现场，跑通明星数字人音画对齐、口播模板化生产与多平台分发矩阵链路。'
           },
           {
-            title: '环节 02：黄金完播率脚本重塑',
-            desc: '融入前 3 秒钩子（Hook）、认知反差、层层递进与共情留白，生成符合移动端短视频心流的脚本。'
+            title: 'GEO 自动化视频交付与智能混剪管线',
+            desc: '在临沂科技公司主导面向生成式引擎优化（GEO）的视频自动化生成、数字人合成与批量智能混剪管线，把人工重复剪辑变为可复用脚本流。'
           },
           {
-            title: '环节 03：音画嘴型精准切片对齐',
-            desc: '基于自建专有名词映射词典与 Whisper 时间戳微调，克服专业术语吞音，使口播情绪与剪辑画面严丝合缝。'
+            title: 'Pixel-Code-Video-Workflow 纯代码渲染引擎',
+            desc: '以代码驱动画面编排与 60fps 稳定渲染，告别传统剪辑软件的手动拖拽瓶颈，实现可版本化管理、可批量复现的视频工程。'
           },
           {
-            title: '环节 04：自适应封面与多端分发',
-            desc: '自动生成高辨识度报刊杂志剪纸风封面、分层动态字幕与话题标签，支持一键沉淀进知识资产库。'
+            title: '个人科技内容矩阵与商业化闭环',
+            desc: '独立运营 X、抖音科技职场与知乎官方伙伴合作内容矩阵，并完成 B 站 Toy 互动生态商单变现，获 TT 语音 AIGC 创作者大赛二等奖及「优秀创作者」。'
           }
         ]
       },
       rework: {
         typeBadge: '02 看返工 · REWORK & FAILURES',
         badgeClass: 'badge-rework',
-        headline: '真实踩坑：两次推倒重来的迭代现场',
-        summary: '没有一行 Prompt 是一蹴而就的。这是在无数次机械感、嘴型漂移与模型幻觉中，一次次推翻重构的真实记录。',
+        headline: '真实踩坑：从模板化“AI 腔”到可交付工业管线',
+        summary: '商业交付最怕“演示好看、批量翻车”。每一次重构都来自真实甲方和真实播放数据的倒逼。',
         details: [
           {
-            title: '❌ 痛点一：通用大模型的口播稿冰冷、充满“爹味”与说教感',
-            desc: '初期直接让通用模型写脚本，产出的内容极其空洞，充斥“综上所述”、“显而易见”，完全丧失了个人的真诚与呼吸感。'
+            title: '❌ 痛点一：通用模型写出的脚本充满“爹味”与套话，完播率惨淡',
+            desc: '初期直接让大模型生成口播脚本，充斥“综上所述”“显而易见”，观众前 3 秒就划走，甲方也觉得像机器念经。'
           },
           {
-            title: '🔧 返工重写：提取 30 期录音构建“个人语癖库”与 Few-shot 约束',
-            desc: '拆解自己真实讲话中的停顿习惯、设问逻辑、口头叹词与情绪转折，编写了 12 条反 AI 腔调指令，逼迫模型以“坐在朋友对面聊天”的真实语态重构。'
+            title: '🔧 返工重写：沉淀个人语态库 + 结构化钩子模板',
+            desc: '拆解数十期真实高播放口播的停顿节奏、设问方式与信息密度，编写反 AI 腔约束指令，让生成内容像朋友面对面分享。'
           },
           {
-            title: '❌ 痛点二：Whisper 自动对齐在专业英文与新兴术语上严重吞字',
-            desc: '遇到 Transformer、Agent、DeepSeek 等生词时，开源 ASR 频繁漏字，导致剪辑轨产生 300ms–600ms 滞后，音画严重脱节。'
+            title: '❌ 痛点二：传统软件批量出片卡顿、专业术语音画错位',
+            desc: '面对高频 GEO 视频交付需求，手动导出与开源 ASR 吞词导致大量返工，单条对齐耗时居高不下。'
           },
           {
-            title: '🔧 返工重写：自研前置拼音音素映射层 + 强制时间戳平滑算法',
-            desc: '在语音合成与 ASR 之前切入词典正则替换，并在切片渲染端用轻量级脚本重新平滑音频波峰与字幕锚点，彻底解决音画错位。'
+            title: '🔧 返工重写：自研词典音素映射 + 纯代码 60fps 渲染流',
+            desc: '用代码控制素材切片、关键帧动画与时间戳平滑，彻底解决专业术语漂移，并让渲染产线稳定可复现。'
           }
         ]
       },
       tradeoff: {
         typeBadge: '03 看取舍 · TRADEOFFS & BOUNDARIES',
         badgeClass: 'badge-tradeoff',
-        headline: '坚决克制：我们拒绝做什么',
-        summary: '在 AI 能够无限量量产内容的时代，“不做什么”比“能做什么”更决定作品的灵魂。',
+        headline: '坚决克制：效率为真实表达服务',
+        summary: '当工具可以无限量产视频，克制与审美判断才决定你做出来的是作品还是噪音。',
         details: [
           {
-            title: '⛔ 坚决不做：全自动无人值守批量分发',
-            desc: 'AI 可以承担 80% 的体力劳动（解构、打标、字幕、剪切），但每条内容的最终事实核验、价值观审视与情绪定稿，必须由人类双手过目确认。绝不向网络倾倒数字垃圾。'
+            title: '⛔ 坚决不做：无人审核的洗稿垃圾农场',
+            desc: '自动化管线负责 80% 的工程体力活（解构、对齐、渲染、封装），但核心事实、视角与表达温度必须由人把关。'
           },
           {
-            title: '⛔ 坚决不做：追求逼真数字人“恐怖谷”皮囊',
-            desc: '拒绝使用眼神空洞的 4K 超拟真数字人。我们选用极简平面剪纸与原声复刻，让受众的注意力聚焦在思考与观点的密度上，而不是虚假的肢体摆动。'
+            title: '⛔ 坚决不做：用硬字幕污染纯净母版',
+            desc: '代码渲染严格遵守 Clean Feed 原则，把字幕留给独立轨道灵活排版，绝不遮挡画面构图与微动态。'
           },
           {
-            title: '💡 价值坚持：内容永远服务于长期信任',
-            desc: '宁可每周只发 1 条有独特洞察的真挚视频，也不为了算法日更 5 条洗稿口水账。保持真实，让热爱有回响。'
+            title: '💡 价值坚持：商业交付与个人品味并重',
+            desc: '既能给企业跑通实打实的批量视频交付，也能在个人矩阵里死磕有深度、经得起复看的技术拆解。'
           },
           {
-            title: '💡 工具理念：人是导演与审核者，AI 是副驾与工匠',
-            desc: '把工具放在工具的位置上，警惕把思考的自主权出让给概率矩阵。'
+            title: '💡 工具理念：人是导演与架构师，AI 是副驾与工匠',
+            desc: '把工具放在杠杆的位置上，让创作者的精力回到洞察与叙事本身。'
           }
         ]
       }
@@ -563,85 +566,88 @@
     2: {
       id: 2,
       ch: '02 / 05',
-      title: '空间构建台',
-      subtitle: '把扁平的 Markdown 笔记，折叠成立体可漫游的知识星轨',
-      badge: 'Starport & Vault',
-      quote: '“线性阅读是沉重的，空间感让知识的隐蔽关联自主浮现。”',
+      title: '3D 空间构建台',
+      subtitle: 'J.A.R.V.I.S. 3D AGI 元宇宙中枢 × 临沂城市空间图鉴（同域双世界）',
+      badge: 'Dual-World 3D',
+      quote: '“让抽象的模型语义与家乡的文化肌理，从‘被阅读’变成‘亲手漫游’。”',
+      links: [
+        { label: '进入双世界 3D 体验 ↗', href: 'https://xiao44119-sketch.github.io/waytoagi-linyi-3d/galaxy.html', primary: true }
+      ],
       output: {
         typeBadge: '01 看产物 · ARTIFACT',
         badgeClass: 'badge-output',
-        headline: '知识星港 (Starport) 与 冰藏知识库 (Bingcang Vault)',
-        summary: '将多年沉淀的 300+ 篇深度笔记，通过力导向图算法与星际轨道投影，重构为可实时缩放、引力漫游的 3D/2.5D 交互式数字岛屿。',
+        headline: '《J.A.R.V.I.S. 3D AGI 元宇宙中枢 × 临沂城市空间图鉴》',
+        summary: '将两个独立 Three.js 3D 工程打通为同域双世界——上可飞入太空语义星图操控多智能体造物，下可穿越虫洞降落真实临沂 OSM 沙盘体验汉简考古与水墨古琴。',
         stats: [
-          { label: '沉淀笔记节点', value: '300+ 深度图谱节点' },
-          { label: '双链关联度', value: '1200+ 动态引力连线' },
-          { label: '加载性能', value: '全端秒开 < 120ms' },
-          { label: '渲染帧率', value: '移动端稳锁 60 FPS' }
+          { label: '语义融合空间', value: '88 概念 · 12 维造物' },
+          { label: '太空端交互', value: '战甲 4 层拆解 · 4 Agent 协飞' },
+          { label: '多模态操控', value: '隔空手势 + WASD 虫洞穿梭' },
+          { label: '地面在地文化', value: '真实 OSM · 汉简考古 · GLSL 古琴' }
         ],
         details: [
           {
-            title: '引力拓扑动力学引擎',
-            desc: '节点根据语义亲疏程度产生万有引力与库仑斥力，自动聚类为 AI 哲学、商业模式、前端手作、生活感悟等星系团。'
+            title: '太空端：88 概念 12 维语义融合造物',
+            desc: '把大模型高维语义空间可视化为可交互星图，用户可自由组合概念节点，直观感受语义碰撞生成新形态的过程。'
           },
           {
-            title: '视差星轨巡航视角',
-            desc: '支持鼠标与触摸手势的三维倾角漫游，点击星体即可平滑推进查看双链溯源与灵感脉络。'
+            title: '战甲级四层全息拆解 & 4 智能体协飞',
+            desc: '构建精密机械层级结构与四智能体编队协同飞行视觉反馈，配合摄像头隔空手势识别，带来钢铁侠座舱般的操控沉浸感。'
           },
           {
-            title: '冰藏极简速查架构',
-            desc: '即使脱离网络或在低算力设备上，纯静态构建产物依然支持极速模糊搜索与零时延阅读。'
+            title: 'WASD 穿梭机飞入虫洞，无缝切换双世界',
+            desc: '打破单页 3D Demo 边界，驾驶穿梭机冲入时空虫洞即可从宏大宇宙跃迁至家乡临沂的城市地面沙盘。'
           },
           {
-            title: '双向思维桥接卡片',
-            desc: '每篇笔记底部自动呈现上下游灵感依赖，打通碎裂思考的最后闭环。'
+            title: '地面端：OSM 真实沙盘 + 汉简 UV 刷土考古 + GLSL 水墨古琴',
+            desc: '基于 OpenStreetMap 真实地理数据构建临沂地景，内置银雀山汉简 UV 笔刷清土修复体验，以及用自定义 GLSL 着色器编写的水墨涟漪古琴池。'
           }
         ]
       },
       rework: {
         typeBadge: '02 看返工 · REWORK & FAILURES',
         badgeClass: 'badge-rework',
-        headline: '性能崩溃之痛：从 4MB 引擎到轻量 Canvas 重构',
-        summary: '从酷炫的 3D 玩具，进化为真正轻巧趁手的思想工具，经历过极其痛苦的性能倒逼。',
+        headline: '把两座孤岛焊成双世界：架构打通与着色器调校',
+        summary: '把硬核科幻 AGI 视觉和传统在地文化无缝拼接在同一套 WebGL 体验里，经历过数次渲染管线与交互节奏推倒重来。',
         details: [
           {
-            title: '❌ 痛点一：引入 Three.js 庞大库，手机端发烫、掉帧卡顿',
-            desc: '早期为了追求光影阴影引入重型 3D 渲染器，首屏资源超 4.2MB，在 iPhone 微信内置浏览器打开掉帧至 18fps，几分钟后手机严重发烫。'
+            title: '❌ 痛点一：两套独立 Three.js 工程风格割裂、场景切换黑屏卡顿',
+            desc: '早期太空星图与临沂地图各自独立开发，内存占用叠加，切场景时容易触发 WebGL 上下文丢帧或漫长白屏。'
           },
           {
-            title: '🔧 返工重写：果断废弃 Three.js，改用原生 Canvas 2.5D 矩阵手写',
-            desc: '推倒所有第三方依赖，用纯数学公式计算透视缩放与坐标投影。打包体积暴降 94%，首屏零等待，任何千元机上都能如丝般顺滑运行。'
+            title: '🔧 返工重写：统一同域路由与虫洞跃迁缓冲过场',
+            desc: '利用穿梭机飞入虫洞的戏剧化动势作为视觉过渡锚点，同步做好资源分阶段释放与预加载，让跃迁丝滑且充满仪式感。'
           },
           {
-            title: '❌ 痛点二：全量节点联结导致界面沦为混乱的“毛线球”',
-            desc: '当笔记数量增加到上百篇时，连线纵横交错，用户完全看不懂脉络，除了“看起来很炫”之外毫无信息获取价值。'
+            title: '❌ 痛点二：隔空手势容易误触发，汉简考古刷土缺乏真实质感',
+            desc: '直接绑定摄像头关键点会导致画面高频抖动；普通贴图切换也体现不出拂去尘土露出竹简墨迹的惊喜感。'
           },
           {
-            title: '🔧 返工重写：三级引力分层拓扑架构（恒星 / 行星 / 卫星）',
-            desc: '重构节点权重逻辑：核心信念为恒星常驻，长期项目为行星环绕，而碎片笔记只在视口聚焦放大到特定阈值时才渐显展开。'
+            title: '🔧 返工重写：手势防抖滤波 + 动态 UV 遮罩擦除着色',
+            desc: '为摄像头手势引入平滑阻尼滤波，并用实时 UV Canvas 遮罩驱动刷土显影，搭配 GLSL 水墨扩散方程让每一下交互都带真实手感。'
           }
         ]
       },
       tradeoff: {
         typeBadge: '03 看取舍 · TRADEOFFS & BOUNDARIES',
         badgeClass: 'badge-tradeoff',
-        headline: '拒绝对虚假关联的病态迷恋',
-        summary: '不做为了秀技而秀技的视觉垃圾，让空间服务于思维的纯净。',
+        headline: '拒绝做只能截图的“花瓶 3D”',
+        summary: '3D 交互的终点不是炫技，而是把原本冰冷抽象的技术概念变成普通人愿意动手探索的感官体验。',
         details: [
           {
-            title: '⛔ 坚决不做：让大模型擅自“自动脑补”笔记关系',
-            desc: '拒绝利用向量距离强行给两篇毫不相干的思考连线。知识图谱的每一条连线，必须源自作者在实践中的真实灵感碰撞，坚决剔除幻觉连线。'
+            title: '⛔ 坚决不做：为了画面堆砌上百 MB 外部模型导致网页打不开',
+            desc: '优先采用程序化几何、轻量 OSM 数据与自定义 GLSL Shader 生成视觉细节，让普通浏览器无需下载客户端即可直达体验。'
           },
           {
-            title: '⛔ 坚决不做：无限深度的树状嵌套文件夹',
-            desc: '树状目录往往是知识的墓地，让人陷入分类整理的强迫症内耗。在空间台里，所有知识按引力与星团自然聚集。'
+            title: '⛔ 坚决不做：只让用户“看动画”而不能亲手操控',
+            desc: '无论太空端的语义融合、手势操控，还是地面端的刷土考古、拨弦生墨，每一屏都坚持给足用户主导权。'
           },
           {
-            title: '💡 价值坚持：纯静态第一，永不绑架用户数据',
-            desc: '拒绝任何需要专属云服务绑定的私有格式，所有底层笔记永远是干净、通用的纯文本 Markdown。'
+            title: '💡 价值坚持：科技感与在地人文的双向奔赴',
+            desc: 'AI 与 3D 不必只服务于冷冰冰的赛博想象，它同样能让家乡临沂的汉简与水墨焕发出全新的数字生命力。'
           },
           {
-            title: '💡 交互坚持：动画不得阻碍信息获取',
-            desc: '任何转场动画时长严格限制在 200ms 以内，支持即点即看，绝不让用户在无聊的炫技过渡动画里浪费时间。'
+            title: '💡 展示理念：好作品要经得起现场路演与随时点开验证',
+            desc: '坚持公开线上体验地址，让人人都能亲手飞进虫洞验证效果。'
           }
         ]
       }
@@ -649,85 +655,89 @@
     3: {
       id: 3,
       ch: '03 / 05',
-      title: '价值实验室',
-      subtitle: '青少年心理沟通支持与数字陪伴的伦理边界探索',
-      badge: 'Anxin-Da Prototype',
-      quote: '“AI 不做审判席上的心理医生，而要做一面温和、不带偏见的情绪透镜。”',
+      title: '安全与价值实验室',
+      subtitle: '《安心答（乐天知性）》—— GOAI 世界人工智能开源大赛赛道前 7.81%',
+      badge: 'GOAI Top 7.81%',
+      quote: '“在最敏感也最容易被回避的领域，AI 必须同时守住专业准度与伦理底线。”',
+      links: [
+        { label: '在线体验安心答 ↗', href: 'https://xiao44119-sketch.github.io/anxin-da/', primary: true },
+        { label: 'GitHub 开源仓库 ↗', href: 'https://github.com/xiao44119-sketch/anxin-da', primary: false }
+      ],
       output: {
         typeBadge: '01 看产物 · ARTIFACT',
         badgeClass: 'badge-output',
-        headline: '安心答 (Anxin-Da) — 青少年家庭情绪沟通原型系统',
-        summary: '针对青少年与家长之间“想说却说不出口”的断裂带，搭建的双重视角双向镜像交互原型，提供非暴力沟通重塑与情绪安全屋。',
+        headline: '《安心答（乐天知性）》— 分龄性健康教育与伦理护栏 AI 系统',
+        summary: '直击中文语境下青少年与成年人分龄性健康教育资源缺失、通用大模型易产生事实幻觉与伦理失控的核心痛点，从全球参赛作品中进入 GOAI 世界人工智能开源大赛 Boundless Agents 赛道前 7.81%。',
         stats: [
-          { label: '交互双视角', value: '孩子倾诉端 / 家长共情端' },
-          { label: '安全防御层', value: '三级敏感词加权状态机' },
-          { label: '伦理边界', value: '0 疾病诊断 / 100% 危机求助指引' },
-          { label: '设计原则', value: '非评判倾听与去中心化安全' }
+          { label: '国际赛事成绩', value: 'GOAI 赛道全球前 7.81%' },
+          { label: '核心分流架构', value: '青少版 / 18+ 适龄状态机' },
+          { label: '知识可信底座', value: '25 条权威信源 RAG 检索' },
+          { label: '安全工程验证', value: '152 评测集 · 47 红队攻防' }
         ],
         details: [
           {
-            title: '情绪双向翻译透镜',
-            desc: '将青少年充满防御性的“别管我，烦死了”温和解码为背后未被满足的尊重需求；将家长带有说教色彩的质问转化为表达关心的句式。'
+            title: '「青少版 / 18+ 版」适龄分流状态机',
+            desc: '严格区分未成年成长阶段与成年人科普语境，针对同一类问题自动切换科学、适龄、不越界的表达尺度与知识深度。'
           },
           {
-            title: '非评判式倾听底座',
-            desc: '摒弃好为人师的人生说教，采用心理学倾听复述模型，为年轻人提供不被打断、不被评价的安全倾诉容器。'
+            title: '25 条权威信源 RAG 精准检索',
+            desc: '引入权威医学与公共卫生机构信源构建检索底座，用可溯源的科学共识压制通用大模型在健康问答中的事实幻觉。'
           },
           {
-            title: '情绪温度计与能量波动表',
-            desc: '以柔和的色温变化感知当前对谈的压力值，在双方情绪过载前主动提供“呼吸降温”缓冲空间。'
+            title: '四层安全护栏与危机热线转介机制',
+            desc: '建立前置意图识别、边界约束、输出校验与紧急兜底四层防护，一旦触发高危或侵害危机信号，立即提供权威救助热线与现实保护指引。'
           },
           {
-            title: '安全兜底与危机直连机制',
-            desc: '内置多重高危语义过滤，遇到极端自伤、绝望等信号时，无缝切入国家官方青少年心理救援绿色通道。'
+            title: '152 条自动化评测集 + 47 条红队攻防真模型验证',
+            desc: '不靠拍脑袋觉得“安全”，而是配套编写系统化评测与对抗性越狱测试集，在真实模型上跑通冒烟与安全回归验证。'
           }
         ]
       },
       rework: {
         typeBadge: '02 看返工 · REWORK & FAILURES',
         badgeClass: 'badge-rework',
-        headline: '直面伦理雷区：提示词与安全机制的生死修正',
-        summary: '面对人心的脆弱，任何一丝算法的傲慢都是灾难。这是安心答最严肃的打磨历程。',
+        headline: '用红队思维打磨安全护栏：从“盲信提示词”到工程化评测',
+        summary: '在性健康与青少年保护领域，只靠写一段温柔的 System Prompt 远远不够——真实对抗测试暴露了大量隐蔽漏洞。',
         details: [
           {
-            title: '❌ 痛点一：初版模型输出浓厚的说教味，给出“五条走向成功建议”',
-            desc: '当青少年输入“我觉得我什么都做不好，很想逃跑”时，通用大模型竟然生成了列点的行动清单，导致测试者产生被否定和更深的挫败感。'
+            title: '❌ 痛点一：通用模型要么过度敏感“一刀切拒答”，要么被诱导越界',
+            desc: '面对正常的青春期生理困惑，裸调模型经常机械触发拒答伤害求助意愿；而换个角色扮演话术，又可能绕过防线输出失当内容。'
           },
           {
-            title: '🔧 返工重写：彻底重构 System Prompt，确立“不指手画脚”四不原则',
-            desc: '禁止提供解决方案，禁止下定义，禁止横向比较。强制模型仅做：“情绪确认（I hear you）+ 感受命名 + 温暖陪伴”，把倾诉空间完整还给孩子。'
+            title: '🔧 返工重写：拆分四层护栏状态机 + 47 条红队攻防实战压测',
+            desc: '明确区分“正当科普求助”与“恶意诱导/高危风险”，针对隐喻表达、多轮套话等 47 种攻击路径逐一加固状态机与回退响应。'
           },
           {
-            title: '❌ 痛点二：越狱提示词与危机语义漏判风险',
-            desc: '测试中发现复杂的倒装句与隐晦文学表达（如“如果明天太阳不再升起我也无所谓了”），云端过滤接口返回正常，存在安全盲区。'
+            title: '❌ 痛点二：单靠模型参数记忆回答医学常识，出现细微事实偏差',
+            desc: '在避孕安全、传染病防护等关键常识上，任何一句含糊或过时表述都可能误导用户。'
           },
           {
-            title: '🔧 返工重写：本地加权情感分析状态机 + 敏感语义熔断机制',
-            desc: '脱离对单一 API 的依赖，在前端与边缘网关设计加权触发规则。一旦危险系数超标，立刻弹出温和的专业求助热线卡片。'
+            title: '🔧 返工重写：25 条权威信源 RAG 强绑定 + 152 条自动化评测回归',
+            desc: '让回答优先锚定经核验的权威信源条目，每次调整策略都跑全量 152 条评测集做真模型冒烟验证，用数据说话。'
           }
         ]
       },
       tradeoff: {
         typeBadge: '03 看取舍 · TRADEOFFS & BOUNDARIES',
         badgeClass: 'badge-tradeoff',
-        headline: '恪守底线：在能够做和应该做之间划定红线',
-        summary: '技术越有能力，越要有敬畏之心。我们决不把商业变现建立在对心理隐私的剥削上。',
+        headline: '恪守红线：专业边界比“什么都能聊”更重要',
+        summary: '越是敏感刚需的公共健康议题，越需要清晰的技术边界与对人的尊重。',
         details: [
           {
-            title: '⛔ 坚决不做：给出任何心理疾病诊断结论',
-            desc: '严禁模型出现“你可能患有抑郁/焦虑”等医疗断语。AI 永远不是医生，绝不越俎代庖，只做生活中的温和倾听者。'
+            title: '⛔ 坚决不做：替代执业医生给出个体医疗诊断或处方',
+            desc: '清晰区分“科学健康科普”与“临床诊疗”，遇到症状判断一律明确引导至正规医院或专业机构。'
           },
           {
-            title: '⛔ 坚决不做：向家长端单向透明出卖孩子的对话隐私',
-            desc: '拒绝做所谓的“家长监控雷达”。没有绝对的信任就没有真实的倾诉。家长端仅能看到双方共同授权的情绪概览与沟通桥梁建议。'
+            title: '⛔ 坚决不做：为了流量或猎奇模糊分龄界限',
+            desc: '青少版严守保护与科学启蒙原则，绝不向未成年语境泄漏越界表述。'
           },
           {
-            title: '💡 价值坚持：安全第一于交互趣味性',
-            desc: '宁可在极端情况下触发“过度防护”，也绝不放过任何一次可能造成现实伤害的信号遗漏。'
+            title: '💡 工程坚持：安全必须可测试、可量化、可开源审视',
+            desc: '把评测集和红队用例一起做成工程资产开源，让安全不再是一句公关口号。'
           },
           {
-            title: '💡 伦理坚持：技术要让人走向真实人际，而不是逃避现实',
-            desc: '安心答的终极目标不是让用户依赖 AI，而是帮助孩子与父母重建现实中的真实对话。'
+            title: '💡 价值坚持：温柔、平视、不评判的科学陪伴',
+            desc: '用清醒、体面、有科学依据的回答，接住每一个不好意思开口的真实困惑。'
           }
         ]
       }
@@ -735,85 +745,89 @@
     4: {
       id: 4,
       ch: '04 / 05',
-      title: '原生开发台',
-      subtitle: '零繁复依赖、纯原生技术栈，从零行代码到可验证的真实产品',
-      badge: 'Native & Vibe Coding',
-      quote: '“工具越重，念头死得越快；轻巧的原生代码，能以最快速度把假设推向现实。”',
+      title: '交互与工程开发台',
+      subtitle: '《樱花海岸：长板 Dancing 3D》（WaytoAGI 三等奖）与全栈开源工具矩阵',
+      badge: 'WaytoAGI Award · Open Source',
+      quote: '“用纯代码复现真实世界的物理律动，是我写程序最上头的时刻。”',
+      links: [
+        { label: '在线试玩樱花长板 3D ↗', href: 'https://xiao44119-sketch.github.io/sakura-longboard/', primary: true },
+        { label: '长板 3D 开源仓库 ↗', href: 'https://github.com/xiao44119-sketch/sakura-longboard', primary: false }
+      ],
       output: {
         typeBadge: '01 看产物 · ARTIFACT',
         badgeClass: 'badge-output',
-        headline: '《人海冲锋》Canvas 敏捷小游戏 / 智能 Agent / 本地化工具',
-        summary: '贯彻“纯原生手作”理念，不依赖笨重的现代构建黑盒，用最纯粹的 HTML5、CSS3 与 Vanilla JS 交付极致轻量但富有交互趣味的实际项目。',
+        headline: '《樱花海岸：长板 Dancing 3D》 & 全栈开源工程工具',
+        summary: '把学校滑板社社长对长板 Dancing / 平花的真实体感写成纯代码 3D 交互，斩获 WaytoAGI「万物皆可交互」三等奖；同时持续开源 QuantumLink、WinDiag 等实用全栈调度与诊断工具。',
         stats: [
-          { label: '外部构建依赖', value: '0 npm packages' },
-          { label: '小游戏打包体积', value: '整包仅 68 KB' },
-          { label: '冷启动速度', value: '零转译，0.05s 秒开' },
-          { label: '跨端兼容', value: '现代浏览器 100% 覆盖' }
+          { label: '赛事荣誉', value: 'WaytoAGI 活动三等奖' },
+          { label: '核心技术栈', value: 'TS + Three.js + React 19' },
+          { label: '动作物理系统', value: '双骨骼 IK · 12 招正反脚平花' },
+          { label: '纯代码亮点', value: '3 阶卡通着色 · 112 BPM 合成器' }
         ],
         details: [
           {
-            title: '《人海冲锋》街机跑酷纯 Canvas 小游戏',
-            desc: '手写 requestAnimationFrame 物理引擎、碰撞检测、动态粒子系统与音效合成，复古街机像素手感。'
+            title: '手写双骨骼 IK 与 12 招真实长板 Dancing / 平花',
+            desc: '拒绝死板关键帧动画，用数学解析手写双腿逆向运动学（IK），精准还原交叉步、Peter Pan、板尾平花等 12 招动作并支持正反脚（Goofy/Regular）镜像切换。'
           },
           {
-            title: '轻量化本地商户营销 Agent 辅助脚本',
-            desc: '基于纯原生脚本与自动化测试流水线，高效聚合本地生活点评与竞争态势，输出结构化策略报告。'
+            title: '48 寸竹板物理形变与 3 阶卡通着色器',
+            desc: '模拟真实长板踩踏时的弹性弯曲与压弯倾斜，配合自定义 3 阶 Toon Shader，在零外部贴图素材的情况下呈现清透日系海滨氛围。'
           },
           {
-            title: '本站（Finn 个人数字岛屿）纯原生架构',
-            desc: '零 Webpack/Vite 捆绑，单目录纯静态，双击即可在任何机器上跑起，代码清澈如泉水。'
+            title: '112 BPM City-Pop WebAudio 实时合成器',
+            desc: '不加载任何外部音频 MP3，完全通过 WebAudio API 实时合成轻快海风感 City-Pop 律动，纯代码零外部素材离线可跑。'
           },
           {
-            title: 'Web Audio API 实时无损音效合成',
-            desc: '不加载任何外部 MP3/WAV 资源，通过振荡器实时运算物理按键与敲击声音，体验无负担。'
+            title: '开源工程与全栈效率工具（QuantumLink / WinDiag 等）',
+            desc: '除 3D 交互作品外，持续打磨开源工具链与个人数字岛屿纯原生静态架构，让好工具保持极简、可验证、跨端秒开。'
           }
         ]
       },
       rework: {
         typeBadge: '02 看返工 · REWORK & FAILURES',
         badgeClass: 'badge-rework',
-        headline: '与复杂性搏斗：推翻重型框架的轻量化革命',
-        summary: '很多人以为用框架才算专业，直到被各种打包体积、兼容性报错与升级断代折磨得体无完肤。',
+        headline: '跟物理规律死磕：让代码里的脚真的“踩在板面上”',
+        summary: '会滑长板的人一眼就能看出动画假不假。为了那 1 厘米的真实踩板脚感，把骨骼与着色器推翻调了无数遍。',
         details: [
           {
-            title: '❌ 痛点一：初版套用第三方重型开源小游戏引擎，微信内置环境白屏',
-            desc: '一开始为了走捷径套用了某知名 HTML5 游戏框架，包含一堆用不到的 3D/物理依赖，微信内打开不仅白屏加载长达 4 秒，还报出难以追踪的 WebGL Context 丢失错误。'
+            title: '❌ 痛点一：早期人物腿部动作穿模飘在空中，完全没有走板重心感',
+            desc: '直接拼凑旋转角度做走步动画时，脚掌经常穿透板面或悬空滑行，失去长板 Dancing 最迷人的重心转移韵律。'
           },
           {
-            title: '🔧 返工重写：全部推倒，用纯原生 2D Context 与对象池技术重写',
-            desc: '自己实现简单的 AABB 碰撞检测与粒子复用对象池（Object Pool），杜绝垃圾回收卡顿（GC Pause），整包从 8.5MB 缩减至 68KB，微信秒开。'
+            title: '🔧 返工重写：从零手写双骨骼 IK 求解器并耦合板面弹性形变',
+            desc: '以板面实时落脚点为锚点反推膝盖与髋部姿态，让每次踩踏同步触发 48 寸竹板的微幅下弯与回弹，脚感瞬间真实。'
           },
           {
-            title: '❌ 痛点二：爬虫与 Agent 在遇到反爬与复杂 DOM 变动时频繁报错',
-            desc: '早期写死的 XPath 与 CSS 选择器极度脆弱，目标页面稍有变动脚本就抛出 null reference。'
+            title: '❌ 痛点二：引入外部 3D 模型和音轨导致加载慢、离线不可用',
+            desc: '外部 GLB 模型与高清音频动辄十几 MB，在移动端打开漫长等待，极大劝退随手点开体验的玩家。'
           },
           {
-            title: '🔧 返工重写：语义特征锚点匹配 + 容错重试状态机',
-            desc: '改用上下文语义与正则模糊匹配，配合退避重试算法，使脚本在无头浏览器环境下的采集成功率稳定在 99% 以上。'
+            title: '🔧 返工重写：彻底清零外部素材，程序化建模 + WebAudio 合成全栈自给',
+            desc: '用纯代码构建海滨樱花场景、卡通着色器与 112 BPM 合成音轨，实现轻盈秒开、断网离线也能流畅跑完 12 招连击。'
           }
         ]
       },
       tradeoff: {
         typeBadge: '03 看取舍 · TRADEOFFS & BOUNDARIES',
         badgeClass: 'badge-tradeoff',
-        headline: '拒绝流行陷阱：十年后依然能够运行的代码',
-        summary: '技术世界每年都在创造新的概念与术语，但真正经得起时间考验的是底层标准的坚实。',
+        headline: '拒绝平庸模板：只做有灵魂、能亲手把玩的交互',
+        summary: '技术栈不是拿来堆简历名词的，而是为了把你真正热爱的东西带到别人触手可及的地方。',
         details: [
           {
-            title: '⛔ 坚决不做：为了显得“现代化”而盲目引入 node_modules 黑盒',
-            desc: '动辄上千个依赖包不仅带来供应链安全隐患，三年后几乎必然因为依赖版本废弃而无法编译。原生 HTML/CSS/JS 代码在 20 年后依然能够被标准浏览器无缝运行。'
+            title: '⛔ 坚决不做：只靠写实贴图堆砌、毫无交互深度的展示 Demo',
+            desc: '选择克制的 3 阶卡通着色与真实长板物理手感，把算力花在动作响应、镜头跟随与音乐律动的统一上。'
           },
           {
-            title: '⛔ 坚决不做：用重度动效牺牲低端设备用户的体验',
-            desc: '所有动效优先采用 GPU 加速的 CSS transform/opacity，并增加 reduces-motion 与页面隐藏自动暂停逻辑，省电、发热低、不给用户设备添堵。'
+            title: '⛔ 坚决不做：把小工具做成臃肿难维护的黑盒',
+            desc: '无论是 TypeScript + Three.js 的 3D 工程，还是本站零依赖的纯静态架构，都坚持模块清晰、随时可跑、经得起开源检视。'
           },
           {
-            title: '💡 极简主义：最少代码实现最多价值',
-            desc: '能用 50 行原生代码清晰解决的问题，绝不引入 500KB 的第三方库。'
+            title: '💡 价值坚持：热爱是最好的产品经理',
+            desc: '因为自己真的踩过无数次 48 寸长板，才能写出懂滑手、也能让新手秒懂乐趣的 3D 作品。'
           },
           {
-            title: '💡 迭代敏捷：随时修改，即刻刷新可见',
-            desc: '没有冗长的 build 等待，任何一处灵感改动只需在浏览器中按 Command+R，立等可验。'
+            title: '💡 工程哲学：让复杂留给自己，把零门槛留给体验者',
+            desc: '打开一个链接就能直接滑起来，不需要装 App、不需要注册登录。'
           }
         ]
       }
@@ -821,85 +835,85 @@
     5: {
       id: 5,
       ch: '05 / 05',
-      title: '真实生活角',
-      subtitle: '屏幕之外的生命张力，才是数字岛屿最底层的土壤',
-      badge: 'Life & Humanity',
-      quote: '“语言是全损压缩，技术是意图解压，而生活是唯一不失真的现场。”',
+      title: '真实生活与跨界角',
+      subtitle: '滑板社社长、辩论社 & 记者团副部长、咖啡社骨干与金巴黎调酒师',
+      badge: 'Cross-Border & Live',
+      quote: '“技术负责把东西做出来，而跨界生活与人群现场，让我知道如何把好作品讲进人心。”',
       output: {
         typeBadge: '01 看产物 · ARTIFACT',
         badgeClass: 'badge-output',
-        headline: '手冲咖啡 / 法国金巴黎调酒 / 辩论与现实生活实践',
-        summary: '技术人容易陷入代码的虚无，正是咖啡的温度、鸡尾酒的风味平衡与辩论队的辩证思维，赋予了 Finn 产品感知中最细腻的同理心。',
+        headline: '多维社团实干、舞台路演表达与现实生活手感',
+        summary: '在青岛高校求学期间横跨运动、思辨、融媒体与风味饮品四个现场——既能沉下心敲出 3D 物理与 AI 评测代码，也能站上舞台与展台，把团队和个人作品讲透讲亮。',
         stats: [
-          { label: '专业资质', value: '法国金巴黎调酒资格认证' },
-          { label: '手冲技艺', value: '100+ 杯浅烘风味图谱沉淀' },
-          { label: '思辨历练', value: '多年高校辩论队正反方辩手' },
-          { label: '生活理念', value: '真诚待人，绝不表演' }
+          { label: '校园角色', value: '滑板社社长 · 咖啡社骨干' },
+          { label: '表达与传播', value: '辩论社 & 记者团副部长' },
+          { label: '官媒实战', value: '抖音/视频号/公众号数十万播' },
+          { label: '风味资质', value: '法国金巴黎调酒师认证' }
         ],
         details: [
           {
-            title: '法国金巴黎专业调酒资质认证',
-            desc: '掌握经典鸡尾酒调制配比与风味结构，懂得在酒精、酸甜度与温度之间寻找极致的黄金平衡点。'
+            title: '滑板社社长：把热爱带成社群，再写进 3D 代码',
+            desc: '组织校内滑板交流与动作教学，在一次次平花摔打和板面律动中积累了《樱花海岸》最真实的运动直觉。'
           },
           {
-            title: '手冲单品咖啡与风味轮感知训练',
-            desc: '精确控制粉水比（1:15）、萃取水温（92℃）与注水扰动，从浅烘耶加雪菲的柑橘花香中体悟对微小变量的敏锐控制力。'
+            title: '辩论社副部长 × 大学记者团副部长：逻辑攻防与融媒叙事',
+            desc: '辩论训练了高压下的快速拆题与结构化表达；记者团负责校级活动采访剪辑与多平台官媒运营，累计收获数十万播放，具备极强的现场路演与 Demo 讲述力。'
           },
           {
-            title: '高校辩论队多年思辨训练',
-            desc: '习惯从对立面审视既定真理，深谙“逻辑自洽”与“现实荒谬”的距离，拒绝盲从任何单一权威视角。'
+            title: '咖啡社骨干 × 法国金巴黎调酒师认证',
+            desc: '痴迷浅烘手冲风味轮与经典鸡尾酒平衡配比，在粉水比、温度与酸甜苦辣的细微变量里，锤炼出做产品时对“手感”的敏锐直觉。'
           },
           {
-            title: '真实生活中的具身经验',
-            desc: '热爱陆冲、街头漫游与面对面对话，把鲜活的人类经验注入冷冰冰的代码与模型提示词中。'
+            title: '多元真实工作现场的泥土气',
+            desc: '除了科技公司 AI 交付，也做过传媒主播、电商运营甚至送过外卖——这些不加滤镜的现实经历，让代码和表达永远贴近具体的人。'
           }
         ]
       },
       rework: {
         typeBadge: '02 看返工 · REWORK & FAILURES',
         badgeClass: 'badge-rework',
-        headline: '告别教条：在反复翻车中找回手感',
-        summary: '冲一杯好咖啡和写一段好代码一模一样：网上的神级参数永远救不了现实中的变量突变。',
+        headline: '告别教条：在反复翻车中找回手感与现场感',
+        summary: '冲一杯好咖啡、做一场高能路演、写一套好交互，底层其实完全相通：背参数救不了临场，唯有真实反馈能校准方向。',
         details: [
           {
-            title: '❌ 痛点一：迷信网上所谓的“万能萃取参数”，冲出的咖啡又苦又涩',
-            desc: '早期机械照搬网上视频的研磨度与注水手法，忽略了不同烘焙批次豆子的排气剧烈程度与水质硬度，导致经常过萃或萃取不足。'
+            title: '❌ 痛点一：迷信“万能萃取参数”或“标准演讲稿”，现场一变就僵硬',
+            desc: '早期冲咖啡死抄研磨与注水时间，演讲死背逐字稿，结果豆子状态或听众反应稍有变化就全盘失衡。'
           },
           {
-            title: '🔧 返工修正：建立自己的萃取实验手账，以感官为唯一检验标准',
-            desc: '记录超过百杯风味笔记，学会用眼睛观察咖啡粉排气鼓包的状态、用鼻子闻水流穿透的香气动态调整绕圈速度，把参数化为肌肉记忆。'
+            title: '🔧 返工修正：以感官和观众眼睛作为唯一实时仪表盘',
+            desc: '冲煮看粉层排气与闻香气动态微调；路演看听众眼神把复杂技术翻译成人话与可上手的 Demo，让现场真正活起来。'
           },
           {
-            title: '❌ 痛点二：调酒时过分注重“动作帅气”，导致酒体水感过重失衡',
-            desc: '初学调酒时模仿网上的炫技摇壶，摇冰时间过长导致冰块过度碎裂融水，调制出的古典鸡尾酒骨架全无。'
+            title: '❌ 痛点二：早年调酒与剪辑过度炫技，反而丢了本体风味与叙事节奏',
+            desc: '过度摇壶融水毁掉鸡尾酒骨架，满屏特效剪辑淹没了采访对象最动人的真话。'
           },
           {
-            title: '🔧 返工修正：回归热力学常识，专注精准控温与注水稀释率',
-            desc: '重新理解老冰块的硬度、摇荡时长与搅拌速度的物理本质，把每一杯饮品调制回归到“让人喝下去感觉被照顾”的本初目的。'
+            title: '🔧 返工修正：学会做减法，让每一次发力都服务于核心体验',
+            desc: '懂得留白与克制——就像给网站砍掉多余花哨装饰，把焦点稳稳交给内容本身。'
           }
         ]
       },
       tradeoff: {
         typeBadge: '03 看取舍 · TRADEOFFS & BOUNDARIES',
         badgeClass: 'badge-tradeoff',
-        headline: '拒绝人设表演：生活是给自己的交代',
-        summary: '在人人都在朋友圈和小红书营造人设的年代，保持不造作的真实是一种罕见的能力。',
+        headline: '拒绝人设表演：做一个立体、扎实、能落地的人',
+        summary: '技术不该把人关进狭小的终端黑窗里，生活也不该沦为朋友圈的精修道具。',
         details: [
           {
-            title: '⛔ 坚决不做：把爱好变成流量营销的浮夸道具',
-            desc: '调酒、咖啡不是为了摆拍营造“精致小资”的虚伪人设。做一杯酒，是为了在深夜同朋友促膝长谈；冲一杯咖啡，是为了在晨光中唤醒清醒的思考。'
+            title: '⛔ 坚决不做：把爱好变成浮夸人设标签',
+            desc: '长板、咖啡、调酒、辩论都不是为了装点简历，而是真正在深夜和阳光里滋养我的真实热爱。'
           },
           {
-            title: '⛔ 坚决不做：逃避现实的技术纯粹主义',
-            desc: '拒绝做一个只活在终端黑屏和推特信息流里的程序员。如果一个人不爱具体的人、不品尝具体的食物，那他做出来的 AI 产品也必然是冰冷而虚伪的。'
+            title: '⛔ 坚决不做：只埋头写代码、不顾受众能否听懂的技术自嗨',
+            desc: '再硬核的算法与架构，如果不能在 3 分钟内让用户上手感知、让听众听懂价值，就只完成了一半。'
           },
           {
             title: '💡 价值坚持：保持真实，让热爱有回响',
-            desc: '真诚地面对每一个真实存在的朋友，愿意倾听，愿意分享，做一个在现实世界中扎实生活的人。'
+            desc: '真诚面对每一位同行者与合作方，既能并肩通宵打磨硬核 Demo，也能举起话筒把团队心血讲透讲亮。'
           },
           {
             title: '💡 生活与创作的互哺',
-            desc: '技术负责解决问题的效率，生活负责界定什么问题值得被解决。'
+            desc: '技术负责解决问题的上限，生活负责界定什么问题值得被解决。'
           }
         ]
       }
@@ -969,6 +983,19 @@
       `;
     }
 
+    let linksHtml = '';
+    if (data.links && data.links.length > 0) {
+      linksHtml = `
+        <div class="studio-live-links">
+          ${data.links.map(l => `
+            <a class="btn btn-sm ${l.primary ? 'btn-primary' : 'btn-outline'}" href="${l.href}" target="_blank" rel="noopener noreferrer">
+              <span>${l.label}</span>
+            </a>
+          `).join('')}
+        </div>
+      `;
+    }
+
     panel.innerHTML = `
       <div class="panel-header-row">
         <span class="panel-badge ${content.badgeClass}">${content.typeBadge}</span>
@@ -976,6 +1003,7 @@
       </div>
       <h3 class="panel-title">${content.headline}</h3>
       <p class="panel-body">${content.summary}</p>
+      ${linksHtml}
       ${statsHtml}
       ${detailsHtml}
       <div style="margin-top: 24px; padding-top: 16px; border-top: 1px dashed var(--line); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
@@ -1037,6 +1065,13 @@
         const archId = parseInt(door.getAttribute('data-arch'), 10) || 1;
         openWorkshop(archId);
       }
+    });
+  });
+
+  document.querySelectorAll('[data-open-arch]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const archId = parseInt(btn.getAttribute('data-open-arch'), 10) || 1;
+      openWorkshop(archId);
     });
   });
 
@@ -1313,9 +1348,6 @@
       org: "阿里云官方认证",
       cat: "agent",
       catName: "智能体与 RAG",
-      score: "100 分 · 满分通过",
-      scoreClass: "score-perfect",
-      scoreBadge: "100分满分",
       date: "2026.09",
       thumb: "./assets/certificates/aliyun-rag_thumb.webp",
       preview: "./assets/certificates/aliyun-rag_preview.webp",
@@ -1330,9 +1362,6 @@
       org: "阿里云官方认证",
       cat: "agent",
       catName: "智能体与 RAG",
-      score: "100 分 · 满分通过",
-      scoreClass: "score-perfect",
-      scoreBadge: "100分满分",
       date: "2026.09",
       thumb: "./assets/certificates/aliyun-bailian-agent_thumb.webp",
       preview: "./assets/certificates/aliyun-bailian-agent_preview.webp",
@@ -1347,9 +1376,6 @@
       org: "阿里云官方认证",
       cat: "agent",
       catName: "智能体与 RAG",
-      score: "100 分 · 满分通过",
-      scoreClass: "score-perfect",
-      scoreBadge: "100分满分",
       date: "2026.09",
       thumb: "./assets/certificates/aliyun-content_thumb.webp",
       preview: "./assets/certificates/aliyun-content_preview.webp",
@@ -1364,9 +1390,6 @@
       org: "华为云官方微认证",
       cat: "agent",
       catName: "智能体与 RAG",
-      score: "90 分 · 优异通过",
-      scoreClass: "",
-      scoreBadge: "90分优异",
       date: "2026.09",
       thumb: "./assets/certificates/huawei-deepseek-dify_thumb.webp",
       preview: "./assets/certificates/huawei-deepseek-dify_preview.webp",
@@ -1381,9 +1404,6 @@
       org: "阿里云官方认证",
       cat: "vision",
       catName: "多模态与视觉",
-      score: "100 分 · 满分通过",
-      scoreClass: "score-perfect",
-      scoreBadge: "100分满分",
       date: "2026.09",
       thumb: "./assets/certificates/aliyun-pai-artlab_thumb.webp",
       preview: "./assets/certificates/aliyun-pai-artlab_preview.webp",
@@ -1398,9 +1418,6 @@
       org: "阿里云官方认证",
       cat: "vision",
       catName: "多模态与视觉",
-      score: "95 分 · 优异通过",
-      scoreClass: "",
-      scoreBadge: "95分优异",
       date: "2026.09",
       thumb: "./assets/certificates/aliyun-vision-adv_thumb.webp",
       preview: "./assets/certificates/aliyun-vision-adv_preview.webp",
@@ -1415,9 +1432,6 @@
       org: "阿里云官方认证",
       cat: "vision",
       catName: "多模态与视觉",
-      score: "95 分 · 优异通过",
-      scoreClass: "",
-      scoreBadge: "95分优异",
       date: "2026.09",
       thumb: "./assets/certificates/aliyun-vision-intro_thumb.webp",
       preview: "./assets/certificates/aliyun-vision-intro_preview.webp",
@@ -1432,9 +1446,6 @@
       org: "阿里云官方认证",
       cat: "cloud",
       catName: "云底座与架构",
-      score: "80 分 · 官方认证",
-      scoreClass: "",
-      scoreBadge: "官方认证",
       date: "2026.09",
       thumb: "./assets/certificates/aliyun-spring-ai_thumb.webp",
       preview: "./assets/certificates/aliyun-spring-ai_preview.webp",
@@ -1449,9 +1460,6 @@
       org: "阿里云官方认证",
       cat: "cloud",
       catName: "云底座与架构",
-      score: "80 分 · 官方认证",
-      scoreClass: "",
-      scoreBadge: "官方认证",
       date: "2026.09",
       thumb: "./assets/certificates/aliyun-polardb_thumb.webp",
       preview: "./assets/certificates/aliyun-polardb_preview.webp",
@@ -1466,9 +1474,6 @@
       org: "华为云官方微认证",
       cat: "cloud",
       catName: "云底座与架构",
-      score: "88 分 · 优异通过",
-      scoreClass: "",
-      scoreBadge: "88分优异",
       date: "2026.09",
       thumb: "./assets/certificates/huawei-prompt_thumb.webp",
       preview: "./assets/certificates/huawei-prompt_preview.webp",
@@ -1493,7 +1498,6 @@
   const certLightboxCounter = document.getElementById('cert-lightbox-counter');
   const certLightboxTitle = document.getElementById('cert-lightbox-title');
   const certLightboxTags = document.getElementById('cert-lightbox-tags');
-  const certLightboxScore = document.getElementById('cert-lightbox-score');
   const certLightboxFullLink = document.getElementById('cert-lightbox-full-link');
   const certPrevBtn = document.getElementById('cert-lightbox-prev');
   const certNextBtn = document.getElementById('cert-lightbox-next');
@@ -1515,7 +1519,6 @@
         <div class="cert-card-media">
           <img src="${cert.thumb}" alt="${cert.title}" class="cert-card-img" loading="lazy">
           <span class="cert-badge-org">${cert.org.replace('官方认证', '').replace('官方微认证', '')}</span>
-          <span class="cert-badge-score ${cert.scoreClass}">${cert.scoreBadge}</span>
           <div class="cert-hover-overlay">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
             <span>点击查看超清证书</span>
@@ -1589,7 +1592,6 @@
         certLightboxCounter.textContent = `${curStr} / ${totStr}`;
       }
       if (certLightboxTitle) certLightboxTitle.textContent = cert.title;
-      if (certLightboxScore) certLightboxScore.textContent = cert.score;
       if (certLightboxFullLink) certLightboxFullLink.href = cert.full;
       if (certLightboxTags) {
         certLightboxTags.innerHTML = cert.tags.map(t => `<span class="cert-tag-pill">${t}</span>`).join('');

@@ -3904,24 +3904,6 @@ body.sound-muted .sound-icon-off {
   z-index: 2;
 }
 
-.cert-badge-score {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  padding: 3px 8px;
-  border-radius: 5px;
-  font-size: 11px;
-  font-weight: 600;
-  background: var(--theatre-gold);
-  color: #121824;
-  z-index: 2;
-}
-
-.cert-badge-score.score-perfect {
-  background: var(--orange);
-  color: #ffffff;
-}
-
 .cert-card-body {
   padding: 15px 16px 14px;
   display: flex;
@@ -4232,16 +4214,6 @@ body.sound-muted .sound-icon-off {
   flex-wrap: wrap;
 }
 
-.cert-meta-score {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--orange);
-  padding: 4px 10px;
-  background: var(--orange-subtle);
-  border-radius: var(--radius-full);
-  white-space: nowrap;
-}
-
 .cert-mobile-nav-group {
   display: none;
   align-items: center;
@@ -4366,13 +4338,305 @@ body.sound-muted .sound-icon-off {
     gap: 8px;
     flex-wrap: nowrap;
   }
-  .cert-meta-score {
-    font-size: 11px;
-    padding: 4px 8px;
-  }
   .cert-full-btn {
-    font-size: 11px;
-    padding: 5px 10px;
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+}
+
+/* ==========================================================================
+   17. 实战足迹 (Track Record) & 精选可运行代表作 (Featured Live Builds)
+   ========================================================================== */
+
+/* --- 17.1 实战足迹三栏卡片 (Track Record Grid) --- */
+.track-record-grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.record-card {
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.22s var(--ease-out), border-color 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out);
+}
+
+.record-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--line-focus);
+  box-shadow: var(--shadow-md);
+}
+
+.record-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.record-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--orange);
+  font-variant-numeric: tabular-nums;
+}
+
+.record-tag {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: var(--radius-full);
+  background: var(--paper-subtle);
+  color: var(--ink-soft);
+  border: 1px solid var(--line-light);
+}
+
+.record-title {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.record-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+.record-list li {
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  padding-left: 14px;
+  position: relative;
+  text-wrap: pretty;
+}
+
+.record-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--theatre-gold);
+}
+
+.record-list strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.record-list code {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--paper-subtle);
+  border: 1px solid var(--line-light);
+  color: var(--ink);
+}
+
+/* --- 17.2 精选可运行代表作 (Featured Live Builds) --- */
+.live-works-section {
+  margin-bottom: 34px;
+}
+
+.live-works-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.live-works-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--theatre-gold);
+}
+
+.live-works-hint {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.live-works-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.live-work-card {
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--theatre-gold);
+  border-radius: var(--radius-md);
+  padding: 22px 22px 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.24s var(--ease-out), border-color 0.22s var(--ease-out), box-shadow 0.24s var(--ease-out);
+}
+
+.live-work-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--theatre-gold);
+  box-shadow: var(--shadow-md);
+}
+
+.lw-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lw-index {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.lw-honor {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+  background: var(--paper-subtle);
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.lw-honor-accent {
+  background: var(--orange-subtle);
+  color: var(--orange);
+  border-color: rgba(217, 83, 47, 0.28);
+}
+
+.lw-honor-gold {
+  background: var(--theatre-gold-subtle);
+  color: var(--theatre-gold);
+  border-color: rgba(212, 163, 89, 0.45);
+}
+
+.lw-title {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.35;
+  margin: 0;
+}
+
+.lw-problem {
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.lw-tech {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  line-height: 1.6;
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--paper-subtle);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-light);
+  flex: 1;
+}
+
+.lw-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lw-tags span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+}
+
+.lw-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
+
+.lw-btn-main {
+  flex: 1;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.lw-btn-sub {
+  white-space: nowrap;
+}
+
+/* --- 17.3 工坊详情直达链接区 --- */
+.studio-live-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0 4px;
+}
+
+/* 响应式断点 */
+@media (max-width: 1024px) {
+  .track-record-grid,
+  .live-works-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .record-card,
+  .live-work-card {
+    padding: 18px 16px;
+  }
+  .lw-title {
+    font-size: 17px;
+  }
+  .lw-actions {
+    flex-wrap: wrap;
   }
 }
 
@@ -4382,6 +4646,8 @@ body.sound-muted .sound-icon-off {
 @media (hover: none) and (pointer: coarse) {
   .credentials-badge-entry:hover,
   .cert-card:hover,
+  .record-card:hover,
+  .live-work-card:hover,
   .route-card:hover,
   .essay-card:hover,
   .bento-card:hover,
